@@ -60,7 +60,8 @@
   <p class="intro"><strong>What you get:</strong> <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap</code>
     once, then <code>brew install gascoigne</code> and <code>brew upgrade gascoigne</code>. The formula installs the
     prebuilt release binary for macOS and Linux, Intel and ARM, checked against its sha256. Each release updates the
-    formula by itself.</p>
+    formula by itself. The binary is not notarized, so macOS may ask you to approve it on first run: allow it under
+    System Settings → Privacy &amp; Security, or run <code>xattr -d com.apple.quarantine "$(brew --prefix)/bin/gascoigne"</code>.</p>
 
   <h3>A lighter MCP bridge</h3>
   <p class="intro"><strong>What you get:</strong> every <code>gascoigne mcp</code> process loaded the prose model at
