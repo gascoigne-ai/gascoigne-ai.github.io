@@ -43,7 +43,7 @@
     <p class="lede">gascoigne now installs and upgrades with Homebrew on macOS and Linux, and every MCP process
       stops holding its own 860MB copy of the prose model.</p>
     <div class="oneliner">
-      <code id="up1">brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew install gascoigne</code>
+      <code id="up1">brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne</code>
       <button class="copy" data-copy="up1" type="button">Copy</button>
     </div>
     <p class="fine">Starting fresh? <a href="../../#install">Install it</a> first. Coming from 0.12.0: <a href="../0.12.0/">what 0.12.0 added</a>.</p>
@@ -58,10 +58,9 @@
 
   <h3>Install and upgrade with Homebrew</h3>
   <p class="intro"><strong>What you get:</strong> <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap</code>
-    once, then <code>brew install gascoigne</code> and <code>brew upgrade gascoigne</code>. The formula installs the
+    once, approve it with <code>brew trust --formula gascoigne-ai/tap/gascoigne</code>, then <code>brew install gascoigne</code> and <code>brew upgrade gascoigne</code>. The formula installs the
     prebuilt release binary for macOS and Linux, Intel and ARM, checked against its sha256. Each release updates the
-    formula by itself. The binary is not notarized, so macOS may ask you to approve it on first run: allow it under
-    System Settings → Privacy &amp; Security, or run <code>xattr -d com.apple.quarantine "$(brew --prefix)/bin/gascoigne"</code>.</p>
+    formula by itself. Brew asks you to trust a formula from a third-party tap, which is what the <code>trust</code> step is for.</p>
 
   <h3>A lighter MCP bridge</h3>
   <p class="intro"><strong>What you get:</strong> every <code>gascoigne mcp</code> process loaded the prose model at

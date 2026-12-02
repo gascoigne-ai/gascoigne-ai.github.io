@@ -1161,13 +1161,11 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
     <div>
       <h3>Homebrew: macOS, Linux</h3>
       <div class="oneliner">
-        <code id="i-brew" data-lang="sh" data-hl><span class="tk-cmd">brew</span> tap gascoigne-ai/tap <span class="tk-path">https://github.com/gascoigne-ai/tap</span> &amp;&amp; <span class="tk-cmd">brew</span> install gascoigne</code>
+        <code id="i-brew" data-lang="sh" data-hl><span class="tk-cmd">brew</span> tap gascoigne-ai/tap <span class="tk-path">https://github.com/gascoigne-ai/tap</span> &amp;&amp; <span class="tk-cmd">brew</span> trust <span class="tk-flag">--formula</span> gascoigne-ai/tap/gascoigne &amp;&amp; <span class="tk-cmd">brew</span> install gascoigne</code>
         <button class="copy" data-copy="i-brew" type="button">Copy</button>
       </div>
       <p class="fine">Installs the prebuilt release for your system. Update later with <code>brew upgrade gascoigne</code>.
-        The tap is named <code>tap</code>, so brew needs its URL the first time.
-        The binary is not notarized: if macOS blocks the first run, allow it under System Settings → Privacy &amp; Security,
-        or run <code class="cmd">xattr -d com.apple.quarantine "$(brew --prefix)/bin/gascoigne"</code></p>
+        The tap is named <code>tap</code>, so brew needs its URL the first time. Brew asks you to trust a formula from a third-party tap, so <code>brew trust --formula</code> approves this one before the install.</p>
     </div>
     <div>
       <h3>With Go 1.27+</h3>
@@ -1227,7 +1225,7 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
       <p class="fine"><time datetime="2026-12-02">2 December 2026</time>, Homebrew install and a lighter MCP bridge</p>
     </summary>
     <ul>
-      <li><strong>Install with Homebrew.</strong> <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew install gascoigne</code> on macOS and Linux; each release updates the formula.</li>
+      <li><strong>Install with Homebrew.</strong> <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne</code> on macOS and Linux; each release updates the formula.</li>
       <li><strong>A lighter MCP bridge.</strong> The prose model loads on the first paragraph, not at start, so each <code>gascoigne mcp</code> process no longer holds about 860MB.</li>
     </ul>
     <p class="fine"><a href="releases/0.12.1/">What's new in 0.12.1</a>,
