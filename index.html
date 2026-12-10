@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gascoigne — telemetry first: agents read less, nothing gets lost</title>
-<meta name="description" content="A token optimizer for coding agents. It shrinks command output, tool results and web pages before they reach the model, and keeps every original one command away.">
+<title>gascoigne: agents read less, every original stays one command away</title>
+<meta name="description" content="A token optimizer for coding agents. It shrinks command output, tool results and web pages before they reach the model, and keeps every original one command away. Install with brew install.">
 <meta property="og:title" content="gascoigne: telemetry first">
-<meta property="og:description" content="Agents read less. Nothing gets lost. A token optimizer for Claude Code, Codex, Gemini CLI, opencode, pi and Cursor.">
+<meta property="og:description" content="Agents read less. Every original stays. A token optimizer for Claude Code, Codex, Gemini CLI, opencode, pi and Cursor.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ECE4E2'/%3E%3Cpath d='M16 2A14 14 0 0 0 16 30A7 14 0 0 0 16 2Z' fill='%234A1A2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261102">
+<link rel="stylesheet" href="assets/style.css?v=20261210">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
     <a href="#savings">Savings</a>
     <a href="#install">Install</a>
     <a href="#changelog">Changelog</a>
-    <a href="releases/0.12.1/">0.12.1</a>
+    <a href="releases/0.12.2/">0.12.2</a>
     <a href="https://github.com/gascoigne-ai/gascoigne-cli/tree/master/docs">Docs</a>
     <a href="https://github.com/gascoigne-ai">GitHub</a>
   </nav>
@@ -44,15 +44,26 @@
 <section class="hero">
   <div class="hero-text">
     <p class="kicker">Telemetry first</p>
-    <h1><span>Agents read less.</span> <span>Nothing gets lost.</span></h1>
+    <h1><span>Agents read less.</span> <span>Every original stays.</span></h1>
     <p class="lede">A Swiss Army knife for your coding agent's context. One small binary, a blade for
       every kind of output: it shrinks command output, tool results and web pages before they reach
       the model, and keeps every original one command away.</p>
-    <div class="oneliner">
-      <code id="quick" data-lang="sh" data-hl><span class="tk-cmd">go</span> install github.com/gascoigne-ai/gascoigne-cli/cmd/gascoigne@latest &amp;&amp; <span class="tk-cmd">gascoigne</span> wrap claude</code>
-      <button class="copy" data-copy="quick" type="button">Copy</button>
+    <div class="install-tabs" data-tabs>
+      <div class="itabs" role="tablist" aria-label="Install method">
+        <button role="tab" type="button" id="it-brew" aria-controls="ip-brew" aria-selected="true">Homebrew</button>
+        <button role="tab" type="button" id="it-go" aria-controls="ip-go" aria-selected="false">Go</button>
+      </div>
+      <div class="oneliner" id="ip-brew" role="tabpanel" aria-labelledby="it-brew">
+        <code id="quick-brew" data-lang="sh" data-hl><span class="tk-cmd">brew</span> tap gascoigne-ai/tap <span class="tk-path">https://github.com/gascoigne-ai/tap</span> &amp;&amp; <span class="tk-cmd">brew</span> trust <span class="tk-flag">--formula</span> gascoigne-ai/tap/gascoigne &amp;&amp; <span class="tk-cmd">brew</span> install gascoigne &amp;&amp; <span class="tk-cmd">gascoigne</span> wrap claude</code>
+        <button class="copy" data-copy="quick-brew" type="button">Copy</button>
+      </div>
+      <div class="oneliner" id="ip-go" role="tabpanel" aria-labelledby="it-go" hidden>
+        <code id="quick" data-lang="sh" data-hl><span class="tk-cmd">go</span> install github.com/gascoigne-ai/gascoigne-cli/cmd/gascoigne@latest &amp;&amp; <span class="tk-cmd">gascoigne</span> wrap claude</code>
+        <button class="copy" data-copy="quick" type="button">Copy</button>
+      </div>
     </div>
-    <p class="fine">Claude Code starts with gascoigne for this run only. No config files are touched.
+    <p class="fine">One paste installs the prebuilt release (macOS and Linux) and starts Claude Code with gascoigne for this run
+      only: no config files are touched. Brew asks you to trust a formula from a third-party tap, hence the trust step.
       Swap <code>claude</code> for <code>codex</code>, <code>gemini</code>, <code>opencode</code> or <code>pi</code>.</p>
     <ul class="badges" aria-label="License and privacy">
       <li>Free &amp; open source</li>
@@ -138,7 +149,7 @@ example.com/shop/sync.(*client).<span class="tk-fn">readLoop</span>(0xc0001d2000
 
 <span class="tk-com">… 13 standard library frames omitted</span>
 <span class="tk-err">FAIL	example.com/shop/sync	600.021s</span>
-<span class="hint hl">[gascoigne: optimized 7478→388 tokens · full: gascoigne raw 17415a92]</span></pre>
+<span class="hint hl">[raw:17415a92]</span></pre>
       </div>
       <div class="ex" id="ex-npm" role="tabpanel" aria-labelledby="exb-npm" data-ex="npm" data-raw="24655" data-agent="76" data-lines="823">
         <div class="prompt">$ npm install --loglevel=http</div>
@@ -172,7 +183,7 @@ example.com/shop/sync.(*client).<span class="tk-fn">readLoop</span>(0xc0001d2000
 
 <span class="hl"><span class="tk-err">38 vulnerabilities (8 moderate, 28 high, 2 critical)</span></span>
 
-<span class="hint hl">[gascoigne: optimized 24655→76 tokens · full: gascoigne raw 9049cab3]</span></pre>
+<span class="hint hl">[raw:9049cab3]</span></pre>
       </div>
       <div class="ex" id="ex-nginx" role="tabpanel" aria-labelledby="exb-nginx" data-ex="nginx" data-raw="73148" data-agent="436" data-lines="900">
         <div class="prompt">$ cat /var/log/nginx/access.log</div>
@@ -214,7 +225,7 @@ example.com/shop/sync.(*client).<span class="tk-fn">readLoop</span>(0xc0001d2000
 <span class="hl"><span class="tk-kw">server errors:</span></span>
 <span class="tk-path">10.0.3.232</span> - - <span class="tk-com">[10/Oct/2026:07:07:07 +0000]</span> <span class="tk-str">"POST /api/orders HTTP/1.1"</span> <span class="tk-err">502</span> <span class="tk-ok">277</span> "-" "Mozilla<span class="tk-path">/5.0</span> (X11; Linux x86_64) AppleWebKit<span class="tk-path">/537.36</span> (KHTML, like Gecko) Chrome<span class="tk-path">/129.0</span> Safari<span class="tk-path">/537.36</span>" 0.851 (<span class="tk-num">×5</span>)
 <span class="tk-path">10.0.1.250</span> - - <span class="tk-com">[10/Oct/2026:07:08:27 +0000]</span> <span class="tk-str">"POST /api/orders HTTP/1.1"</span> <span class="tk-err">502</span> <span class="tk-ok">260</span> "-" "curl<span class="tk-path">/8.10.1</span>" 0.880
-<span class="hint hl">[gascoigne: optimized 73148→436 tokens · full: gascoigne raw d5cfebc8]</span></pre>
+<span class="hint hl">[raw:d5cfebc8]</span></pre>
       </div>
       <div class="ex" id="ex-tf" role="tabpanel" aria-labelledby="exb-tf" data-ex="tf" data-raw="10663" data-agent="1697" data-lines="826">
         <div class="prompt">$ terraform plan</div>
@@ -354,7 +365,7 @@ Use the aws_s3_bucket_acl <span class="tk-kw">resource</span> instead
 
 (and 3 more similar warnings elsewhere)
 
-<span class="hint hl">[gascoigne: optimized 10663→1697 tokens · full: gascoigne raw 455c6c52]</span></pre>
+<span class="hint hl">[raw:455c6c52]</span></pre>
       </div>
     </div>
     <div class="more" id="more" aria-hidden="true"><span id="more-n">↓ scroll for the rest</span></div>
@@ -369,27 +380,179 @@ Use the aws_s3_bucket_acl <span class="tk-kw">resource</span> instead
 
 <main>
 
+<section id="savings" class="report" aria-labelledby="savings-h">
+  <h2 id="savings-h">What it saves, measured two ways</h2>
+  <p class="intro">The eval shows what gascoigne can remove from noisy output. Our own coding sessions show what
+    a developer sees. Plan with the second number; the first is the ceiling.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <svg class="moon wax" data-saved="0.809" width="44" height="44" aria-hidden="true"></svg>
+      <strong><span data-count="80.9" data-dec="1">80.9</span>%</strong>
+      <b>of eval tokens removed</b>
+      <span>437 sample outputs, 2.43M tokens in, 0.46M out. A ceiling: a few huge, noisy outputs dominate the total.</span>
+    </div>
+    <div class="stat">
+      <svg class="moon wax" data-saved="0.621" width="44" height="44" aria-hidden="true"></svg>
+      <strong><span data-count="62.1" data-dec="1">62.1</span>%</strong>
+      <b>median eval case</b>
+      <span>74% for outputs of 1,000+ tokens. The middle half of cases saves 39–81%; 25 are not shortened at all.</span>
+    </div>
+    <div class="stat real">
+      <svg class="moon wax" data-saved="0.275" width="44" height="44" aria-hidden="true"></svg>
+      <strong><span data-count="27.5" data-dec="1">27.5</span>%</strong>
+      <b>of tool output, in our own sessions</b>
+      <span>13.8M tokens in, 10.0M out over 21,820 tool runs, mostly reading and editing code. The number to expect.</span>
+    </div>
+  </div>
+
+  <div class="report-box" data-tabs>
+    <div class="rtabs" role="tablist" aria-label="Savings report">
+      <button role="tab" type="button" id="rt-eval" aria-controls="rp-eval" aria-selected="true">Eval fixtures</button>
+      <button role="tab" type="button" id="rt-real" aria-controls="rp-real" aria-selected="false">Our sessions</button>
+      <button role="tab" type="button" id="rt-you" aria-controls="rp-you" aria-selected="false">Your estimate</button>
+    </div>
+
+    <div id="rp-eval" role="tabpanel" aria-labelledby="rt-eval" class="rpanel">
+      <h3>Eval suites <small>tokens removed, from <code>make eval</code></small></h3>
+      <ul class="bars" role="list">
+        <li style="--v:80.9"><span class="lab">Fixtures <small>437 sample outputs of go, pytest, git, npm, kubectl, terraform, aws…</small></span><span class="track"><i></i></span><b>80.9%</b></li>
+        <li style="--v:62.5"><span class="lab">Needles <small>88 outputs with planted errors; every needle found</small></span><span class="track"><i></i></span><b>62.5%</b></li>
+        <li style="--v:72.3"><span class="lab">MCP results <small>9 cases through <code>mcp-proxy</code></small></span><span class="track"><i></i></span><b>72.3%</b></li>
+        <li style="--v:75.0"><span class="lab">Live commands <small>12 run in this repo, 2 skipped</small></span><span class="track"><i></i></span><b>75.0%</b></li>
+        <li style="--v:99.6"><span class="lab">Scale <small>11 synthetic logs and data files up to 2M tokens</small></span><span class="track"><i></i></span><b>99.6%</b></li>
+      </ul>
+
+      <h3>How the 437 fixture cases spread <small>saved per case</small></h3>
+      <div class="spread" role="img" aria-label="Per-case savings: the middle half of cases lies between 39% and 81%, the median is 62.1%.">
+        <div class="axis"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+        <div class="rail"><i class="band" style="--a:38.9;--b:81.2"></i><i class="med" style="--m:62.1"></i></div>
+        <div class="legend-line"><span><i class="sw band"></i>middle half of cases: 39–81%</span><span><i class="sw med"></i>median 62.1%</span></div>
+      </div>
+      <p class="fine">61 cases shrink by more than 90%. 25 pass through unchanged: small outputs, short searches,
+        source diffs. 140 of the 437 repeat another case to test detection; without them the 297 unique cases
+        remove 80.4% in total, median 59.1%.</p>
+
+      <h3>Single outputs <small>tokens before and after</small></h3>
+      <div class="table-wrap">
+      <table class="savings bar-table">
+        <thead><tr><th scope="col"><span class="sr">Phase</span></th><th scope="col">Output</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col">Saved</th></tr></thead>
+        <tbody>
+          <tr style="--v:99.7"><td><svg class="moon wax" data-saved="0.997" width="26" height="26" aria-hidden="true"></svg></td><td><code>npm install --verbose</code></td><td class="n">24,655</td><td class="n">76</td><td class="bt"><span class="track"><i></i></span><b>99.7%</b></td></tr>
+          <tr style="--v:99.4"><td><svg class="moon wax" data-saved="0.994" width="26" height="26" aria-hidden="true"></svg></td><td>nginx access log</td><td class="n">73,148</td><td class="n">436</td><td class="bt"><span class="track"><i></i></span><b>99.4%</b></td></tr>
+          <tr style="--v:99.1"><td><svg class="moon wax" data-saved="0.991" width="26" height="26" aria-hidden="true"></svg></td><td>Python <code>RecursionError</code> trace</td><td class="n">25,543</td><td class="n">218</td><td class="bt"><span class="track"><i></i></span><b>99.1%</b></td></tr>
+          <tr style="--v:98.9"><td><svg class="moon wax" data-saved="0.989" width="26" height="26" aria-hidden="true"></svg></td><td><code>go test -json ./...</code></td><td class="n">16,208</td><td class="n">175</td><td class="bt"><span class="track"><i></i></span><b>98.9%</b></td></tr>
+          <tr style="--v:95.6"><td><svg class="moon wax" data-saved="0.956" width="26" height="26" aria-hidden="true"></svg></td><td><code>cat churn.ipynb</code> (notebook)</td><td class="n">20,144</td><td class="n">896</td><td class="bt"><span class="track"><i></i></span><b>95.6%</b></td></tr>
+          <tr style="--v:94.8"><td><svg class="moon wax" data-saved="0.948" width="26" height="26" aria-hidden="true"></svg></td><td><code>go test</code> timeout (goroutine dump)</td><td class="n">7,478</td><td class="n">388</td><td class="bt"><span class="track"><i></i></span><b>94.8%</b></td></tr>
+          <tr style="--v:90.7"><td><svg class="moon wax" data-saved="0.907" width="26" height="26" aria-hidden="true"></svg></td><td><code>kubectl logs</code> (JSON)</td><td class="n">23,171</td><td class="n">2,159</td><td class="bt"><span class="track"><i></i></span><b>90.7%</b></td></tr>
+          <tr style="--v:87.4"><td><svg class="moon wax" data-saved="0.874" width="26" height="26" aria-hidden="true"></svg></td><td><code>aws ec2 describe-instances</code></td><td class="n">33,835</td><td class="n">4,275</td><td class="bt"><span class="track"><i></i></span><b>87.4%</b></td></tr>
+          <tr style="--v:84.1"><td><svg class="moon wax" data-saved="0.841" width="26" height="26" aria-hidden="true"></svg></td><td><code>terraform plan</code></td><td class="n">10,663</td><td class="n">1,697</td><td class="bt"><span class="track"><i></i></span><b>84.1%</b></td></tr>
+          <tr style="--v:72.4"><td><svg class="moon wax" data-saved="0.724" width="26" height="26" aria-hidden="true"></svg></td><td><code>git log</code></td><td class="n">4,173</td><td class="n">1,151</td><td class="bt"><span class="track"><i></i></span><b>72.4%</b></td></tr>
+          <tr style="--v:60.4"><td><svg class="moon wax" data-saved="0.604" width="26" height="26" aria-hidden="true"></svg></td><td>browser snapshot (accessibility tree)</td><td class="n">6,569</td><td class="n">2,601</td><td class="bt"><span class="track"><i></i></span><b>60.4%</b></td></tr>
+          <tr style="--v:30.4"><td><svg class="moon wax" data-saved="0.304" width="26" height="26" aria-hidden="true"></svg></td><td><code>git diff</code> of source edits</td><td class="n">3,430</td><td class="n">2,386</td><td class="bt"><span class="track"><i></i></span><b>30.4%</b></td></tr>
+          <tr style="--v:27.5"><td><svg class="moon wax" data-saved="0.275" width="26" height="26" aria-hidden="true"></svg></td><td><code>pytest</code> with one failure</td><td class="n">899</td><td class="n">652</td><td class="bt"><span class="track"><i></i></span><b>27.5%</b></td></tr>
+          <tr style="--v:16"><td><svg class="moon wax" data-saved="0.16" width="26" height="26" aria-hidden="true"></svg></td><td><code>rg</code> search</td><td class="n">3,161</td><td class="n">2,655</td><td class="bt"><span class="track"><i></i></span><b>16.0%</b></td></tr>
+          <tr style="--v:9.5"><td><svg class="moon wax" data-saved="0.095" width="26" height="26" aria-hidden="true"></svg></td><td><code>kubectl get pods</code></td><td class="n">675</td><td class="n">611</td><td class="bt"><span class="track"><i></i></span><b>9.5%</b></td></tr>
+          <tr style="--v:0"><td><svg class="moon wax" data-saved="0" width="26" height="26" aria-hidden="true"></svg></td><td><code>cat</code> of a small Go file</td><td class="n">854</td><td class="n">854</td><td class="bt"><span class="track"><i></i></span><b>0%</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fine">Median saving by area, unique cases: logs 93% (14), Go tooling 89% (8), cloud CLIs 87% (7), test
+        runners 73% (31), package managers 57% (34), databases 63% (9), git 49% (25), build tools 50% (37), tables such as
+        <code>ps</code> 36% (13), docs 39% (9), <code>cat</code> of source files 35% (16). The fixtures are sanitized
+        samples of the tools gascoigne knows. Tokens are a BPE-style estimate, within ~10% of a real tokenizer.</p>
+    </div>
+
+    <div id="rp-real" role="tabpanel" aria-labelledby="rt-real" class="rpanel" hidden>
+      <p class="intro">The ledger of the sessions that built gascoigne: Claude Code, November to December 2026, 21,820
+        tool runs, read with <code>gascoigne gain</code>. Mostly reading and editing Go code, which carries less noise than
+        logs: close to what code work gives, a floor for log-heavy work.</p>
+
+      <h3>All tool output <small>tokens the model read</small></h3>
+      <div class="split" role="img" aria-label="13.8 million tokens of tool output came down to 10.0 million: 27.5% saved.">
+        <i class="kept" style="--w:72.5"><span>10.0M read</span></i><i class="saved" style="--w:27.5"><span>3.8M saved · 27.5%</span></i>
+      </div>
+
+      <div class="two">
+        <div>
+          <h3>By pipeline</h3>
+          <ul class="bars" role="list">
+            <li style="--v:26.2"><span class="lab">Shell commands <small>16,420 runs</small></span><span class="track"><i></i></span><b>26.2%</b></li>
+            <li style="--v:13.5"><span class="lab">Built-in tools <small>4,161 runs</small></span><span class="track"><i></i></span><b>13.5%</b></li>
+            <li style="--v:65.6"><span class="lab">MCP results <small>17 runs</small></span><span class="track"><i></i></span><b>65.6%</b></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Day by day <small>last week</small></h3>
+          <ul class="bars" role="list">
+            <li style="--v:30.9"><span class="lab">4 Dec <small>765 runs</small></span><span class="track"><i></i></span><b>30.9%</b></li>
+            <li style="--v:0"><span class="lab">5 Dec <small>16 runs</small></span><span class="track"><i></i></span><b>0%</b></li>
+            <li style="--v:86.3"><span class="lab">7 Dec <small>173 runs</small></span><span class="track"><i></i></span><b>86.3%</b></li>
+            <li style="--v:21.6"><span class="lab">8 Dec <small>288 runs</small></span><span class="track"><i></i></span><b>21.6%</b></li>
+            <li style="--v:28.7"><span class="lab">9 Dec <small>160 runs</small></span><span class="track"><i></i></span><b>28.7%</b></li>
+            <li style="--v:5.8"><span class="lab">10 Dec <small>24 runs, part of a day</small></span><span class="track"><i></i></span><b>5.8%</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>By command</h3>
+      <ul class="bars" role="list">
+        <li style="--v:91.3"><span class="lab"><code>make check</code> <small>93 runs</small></span><span class="track"><i></i></span><b>91.3%</b></li>
+        <li style="--v:77.4"><span class="lab"><code>rg</code> <small>93 runs</small></span><span class="track"><i></i></span><b>77.4%</b></li>
+        <li style="--v:70.4"><span class="lab"><code>go test</code> <small>427 runs</small></span><span class="track"><i></i></span><b>70.4%</b></li>
+        <li style="--v:44.2"><span class="lab"><code>git log</code> <small>504 runs</small></span><span class="track"><i></i></span><b>44.2%</b></li>
+        <li style="--v:31.0"><span class="lab"><code>grep</code> <small>5,870 runs</small></span><span class="track"><i></i></span><b>31.0%</b></li>
+        <li style="--v:21.3"><span class="lab"><code>cat</code> <small>2,462 runs</small></span><span class="track"><i></i></span><b>21.3%</b></li>
+        <li style="--v:3.8"><span class="lab"><code>sed</code> <small>5,349 runs</small></span><span class="track"><i></i></span><b>3.8%</b></li>
+      </ul>
+
+      <h3>Where the input tokens went <small>share of all tool output</small></h3>
+      <div class="split four" role="img" aria-label="Of the input tokens, 62.9% were in outputs that were shortened, 29.0% in outputs with nothing to cut, 7.4% in bypassed sources and 0.8% in outputs fetched again.">
+        <i class="s1" style="--w:62.9"></i><i class="s2" style="--w:29.0"></i><i class="s3" style="--w:7.4"></i><i class="s4" style="--w:0.8"></i>
+      </div>
+      <ul class="key">
+        <li><i class="sw s1"></i><b>62.9%</b> shortened (4,366 runs)</li>
+        <li><i class="sw s2"></i><b>29.0%</b> nothing to cut (6,222 runs)</li>
+        <li><i class="sw s3"></i><b>7.4%</b> passed through untouched (11,216 runs)</li>
+        <li><i class="sw s4"></i><b>0.8%</b> fetched again after shortening (16 runs)</li>
+      </ul>
+      <p class="fine">Those 16 re-fetches cost 33k extra tokens, 0.9% of what was saved. These are tool-output tokens only:
+        prompts, the model's replies and cached history are not counted, so the share of a whole bill is smaller.
+        <code>gascoigne gain</code> shows yours after a day.</p>
+    </div>
+
+    <div id="rp-you" role="tabpanel" aria-labelledby="rt-you" class="rpanel" hidden>
+      <p class="intro">Drag to the number of tool-output tokens your agents read in a day (<code>gascoigne gain</code>
+        shows it, <code>tokens</code> counts a file). The three rows apply the savings seen above.</p>
+      <label class="est-in" for="est">Tool output read per day
+        <input id="est" type="range" min="100000" max="20000000" step="100000" value="1000000">
+        <output id="est-out" for="est">1,000,000 tokens</output></label>
+      <ul class="bars est" role="list">
+        <li data-p="27.5" style="--v:27.5"><span class="lab">Reading and editing code <small>27.5%, our sessions</small></span><span class="track"><i></i></span><b data-est>275,000</b></li>
+        <li data-p="62.1" style="--v:62.1"><span class="lab">Tests, builds, logs <small>62.1%, eval median</small></span><span class="track"><i></i></span><b data-est>621,000</b></li>
+        <li data-p="80.9" style="--v:80.9"><span class="lab">Noisy dumps: logs, plans, installs <small>80.9%, eval total</small></span><span class="track"><i></i></span><b data-est>809,000</b></li>
+      </ul>
+      <p class="fine">Tokens saved per day, each also saved on every later request that carries the same output.
+        What a token is worth depends on the model and on prompt caching: <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/main/docs/cost.md">cost</a>.
+        An estimate, not a promise.</p>
+    </div>
+  </div>
+</section>
+
 <section id="benefits" class="benefits-sec" aria-labelledby="benefits-h">
-  <h2 id="benefits-h">What your agent gets</h2>
+  <h2 id="benefits-h">What stays true</h2>
   <p class="slogan"><b>Telemetry first.</b> Every saving is measured before it is claimed: the ledger records each
     original and each optimized result, and the local dashboard and <code>gascoigne tokens</code> show the numbers.</p>
   <ul class="benefits">
-    <li><strong>62%</strong><b>Median saving</b>
-      <span>of the 244 eval cases. Outputs under 200 tokens pass through untouched.</span></li>
-    <li><strong>81%</strong><b>Of all eval tokens</b>
-      <span>1.43M tokens in, 0.28M out. The biggest outputs are also the noisiest, so the total is higher than the median.</span></li>
-    <li><strong>39–82%</strong><b>Middle half of cases</b>
-      <span>a quarter of cases save less than 39%, 16 are not shortened. It depends on the tool.</span></li>
     <li><strong>1 call</strong><b>Nothing lost</b>
       <span>every original is stored first; <code>gascoigne raw &lt;id&gt;</code> brings it back, whole or just the lines you need.</span></li>
     <li><strong>Local</strong><b>Stays on your machine</b>
-      <span>the ledger and dashboard are local; nothing is sent anywhere except an optional hourly release check you can <a href="releases/0.3.0/#notice">turn off</a>.</span></li>
+      <span>the ledger and dashboard are local; nothing is sent anywhere except an optional release check, at most every 15 minutes, that you can <a href="releases/0.3.0/#notice">turn off</a>.</span></li>
     <li><strong>Same output</strong><b>Deterministic</b>
       <span>for the same input, every time, so prompt caches stay warm, through the LLM proxy too.</span></li>
   </ul>
-  <p class="fine">All numbers on this page come from the eval fixtures (<code>make eval</code>): real-shaped output of
-    the tools gascoigne knows. Read them as an upper bound for those tools, not a forecast for your sessions.
-    Details under <a href="#savings">what it saves</a>; <code>gascoigne gain</code> shows your own.</p>
+  <p class="fine">Numbers come from <code>make eval</code> on sanitized sample outputs and from our own ledger;
+    see <a href="#savings">what it saves</a>. <code>gascoigne gain</code> shows yours.</p>
 
   <div class="oss" id="open-source">
     <h3>Open source, free to use</h3>
@@ -404,7 +567,7 @@ Use the aws_s3_bucket_acl <span class="tk-kw">resource</span> instead
         <a href="https://github.com/gascoigne-ai">github.com/gascoigne-ai</a>. Ideas taken from other projects are
         credited under <a href="#inspirations">standing on good ideas</a>.</li>
     </ul>
-    <p class="fine">Privacy: the ledger and dashboard stay on your machine. The one optional request, an hourly read of a small release file from this site, can be <a href="releases/0.3.0/#notice">turned off</a>.</p>
+    <p class="fine">Privacy: the ledger and dashboard stay on your machine. The one optional request, a read, at most every 15 minutes, of a small release file from this site, can be <a href="releases/0.3.0/#notice">turned off</a>.</p>
   </div>
 </section>
 
@@ -1023,58 +1186,6 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
 </section>
 
 
-<section id="savings">
-  <h2>What it saves</h2>
-  <p class="intro">It depends on what your agent runs. gascoigne keeps what an agent acts on —
-    failures, diffs, errors, summaries — and folds the rest, so the more noise an output carries,
-    the more it removes. Progress bars, passing tests and <code>managedFields</code> go almost
-    entirely; a source diff or a short search result has little to cut. The darker the moon, the
-    more your agent skipped.</p>
-  <div class="savings-grid">
-  <div class="table-wrap">
-  <table class="savings">
-    <thead><tr><th scope="col"><span class="sr">Phase</span></th><th scope="col">Output</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Saved</th></tr></thead>
-    <tbody>
-      <tr><td><svg class="moon" data-saved="0.997" width="26" height="26" aria-hidden="true"></svg></td><td><code>npm install --verbose</code></td><td class="n">24,655</td><td class="n">76</td><td class="n">99.7%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.994" width="26" height="26" aria-hidden="true"></svg></td><td>nginx access log</td><td class="n">73,148</td><td class="n">436</td><td class="n">99.4%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.991" width="26" height="26" aria-hidden="true"></svg></td><td>Python <code>RecursionError</code> trace</td><td class="n">25,543</td><td class="n">218</td><td class="n">99.1%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.989" width="26" height="26" aria-hidden="true"></svg></td><td><code>go test -json ./...</code></td><td class="n">16,208</td><td class="n">175</td><td class="n">98.9%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.956" width="26" height="26" aria-hidden="true"></svg></td><td><code>cat churn.ipynb</code> (notebook)</td><td class="n">20,144</td><td class="n">896</td><td class="n">95.6%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.948" width="26" height="26" aria-hidden="true"></svg></td><td><code>go test</code> timeout (goroutine dump)</td><td class="n">7,478</td><td class="n">388</td><td class="n">94.8%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.932" width="26" height="26" aria-hidden="true"></svg></td><td>CodeQL SARIF report</td><td class="n">15,590</td><td class="n">1,065</td><td class="n">93.2%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.907" width="26" height="26" aria-hidden="true"></svg></td><td><code>kubectl logs</code> (JSON)</td><td class="n">23,171</td><td class="n">2,159</td><td class="n">90.7%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.874" width="26" height="26" aria-hidden="true"></svg></td><td><code>aws ec2 describe-instances</code></td><td class="n">33,835</td><td class="n">4,275</td><td class="n">87.4%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.841" width="26" height="26" aria-hidden="true"></svg></td><td><code>terraform plan</code></td><td class="n">10,663</td><td class="n">1,697</td><td class="n">84.1%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.743" width="26" height="26" aria-hidden="true"></svg></td><td><code>kubectl get pods -o yaml</code></td><td class="n">37,330</td><td class="n">9,609</td><td class="n">74.3%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.724" width="26" height="26" aria-hidden="true"></svg></td><td><code>git log</code></td><td class="n">4,173</td><td class="n">1,151</td><td class="n">72.4%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.604" width="26" height="26" aria-hidden="true"></svg></td><td>browser snapshot (accessibility tree)</td><td class="n">6,569</td><td class="n">2,601</td><td class="n">60.4%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.727" width="26" height="26" aria-hidden="true"></svg></td><td><code>cat lib/benchmark.rb</code> (comments)</td><td class="n">6,390</td><td class="n">1,746</td><td class="n">72.7%</td></tr>
-          <tr><td><svg class="moon" data-saved="0.304" width="26" height="26" aria-hidden="true"></svg></td><td><code>git diff</code> of source edits</td><td class="n">3,430</td><td class="n">2,386</td><td class="n">30.4%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.275" width="26" height="26" aria-hidden="true"></svg></td><td><code>pytest</code> with one failure</td><td class="n">899</td><td class="n">652</td><td class="n">27.5%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.16" width="26" height="26" aria-hidden="true"></svg></td><td><code>rg</code> search</td><td class="n">3,161</td><td class="n">2,655</td><td class="n">16.0%</td></tr>
-      <tr><td><svg class="moon" data-saved="0.095" width="26" height="26" aria-hidden="true"></svg></td><td><code>kubectl get pods</code></td><td class="n">675</td><td class="n">611</td><td class="n">9.5%</td></tr>
-      <tr><td><svg class="moon" data-saved="0" width="26" height="26" aria-hidden="true"></svg></td><td><code>cat</code> of a small Go file</td><td class="n">854</td><td class="n">854</td><td class="n">0%</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="savings-side">
-  <p class="aside">Across the 244 eval cases the median output shrinks by 62%, and 81% of all tokens go, because
-    the largest outputs are also the noisiest. The middle half of cases sits between 39% and 82%; 16 cases are
-    not shortened at all, and outputs under 200 tokens pass through untouched. The fixtures are real-shaped
-    samples of the tools gascoigne knows, so read them as an upper bound for those tools, not a forecast for
-    your sessions.</p>
-  <h3 class="realuse">By area</h3>
-  <p class="intro">Median saving per group of fixtures: logs 94% (13 cases), Go tooling 89% (8), cloud CLIs 87%
-    (7), test runners 71% (28), package managers 66% (20), databases 63% (9), git 50% (13), build tools 50% (37),
-    tables such as <code>ps</code> and <code>ss</code> 42% (9), docs 39% (9), and <code>cat</code> of source
-    files 35% (16). Targeted reads such as <code>rg</code> and short outputs have little to cut.
-    <code>gascoigne gain</code> shows what your own sessions save.</p>
-  <p class="fine">Tokens are a BPE-style estimate, within ~10% of a real tokenizer. Fixtures in
-    <code>testdata/eval</code>, measured with <code>make eval</code>.</p>
-  </div>
-  </div>
-</section>
-
 <section id="agents" class="band">
   <h2>Hook up your agent</h2>
   <p class="intro">Try it for one run with <code data-lang="sh" data-hl><span class="tk-cmd">wrap</span></code>. When you like it, <code data-lang="sh" data-hl><span class="tk-cmd">install</span></code>
@@ -1220,6 +1331,21 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
 <section id="changelog">
   <h2>Changelog</h2>
   <details class="release" open>
+    <summary>
+      <h3>0.12.2</h3>
+      <p class="fine"><time datetime="2026-12-10">10 December 2026</time>, smaller MCP processes, one web optimizer and honest numbers</p>
+    </summary>
+    <ul>
+      <li><strong>Install in one paste.</strong> The page leads with Homebrew: <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne &amp;&amp; gascoigne wrap claude</code>.</li>
+      <li><strong>Realistic numbers.</strong> The README and this page show the eval (437 cases, 80.9% of tokens, median 62.1%) next to our own sessions: 27.5% of tool output over 21,820 runs.</li>
+      <li><strong>The dashboard flags MCP requests</strong> in Recent runs, and <code>mcp</code> and <code>mcp-proxy</code> send results to the background server instead of each loading the optimizers.</li>
+      <li><strong><code>html</code>, <code>http</code>, <code>aria</code> and <code>websearch</code> are one optimizer, <code>web</code>.</strong> Your config keeps loading; the first run rewrites it (previous file: <code>config.yaml.bak</code>).</li>
+      <li><strong>Prices are current</strong> for the newest OpenAI and Gemini models.</li>
+    </ul>
+    <p class="fine"><a href="releases/0.12.2/">What's new in 0.12.2</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.12.2">release notes and downloads</a></p>
+  </details>
+  <details class="release">
     <summary>
       <h3>0.12.1</h3>
       <p class="fine"><time datetime="2026-12-02">2 December 2026</time>, Homebrew install and a lighter MCP bridge</p>
@@ -1465,6 +1591,6 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
     <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/docs/configuration.md">configuration</a>.</p>
 </footer>
 
-<script src="assets/site.js?v=20261102"></script>
+<script src="assets/site.js?v=20261210"></script>
 </body>
 </html>

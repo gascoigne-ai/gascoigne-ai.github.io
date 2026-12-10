@@ -697,3 +697,115 @@ code.cmd { display: block; width: max-content; max-width: 100%; overflow-x: auto
 .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1rem 1.5rem; margin: 0 0 1.5rem; }
 .snippet-fig { margin: 0; display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 .snippet-fig .snippet { margin: 0; }
+
+/* Install tabs in the hero */
+.install-tabs { max-width: 100%; }
+.itabs { display: flex; gap: 0.25rem; margin-bottom: -1px; }
+.itabs button {
+  font: 700 0.8rem var(--font-body); color: var(--night-muted);
+  background: transparent; border: 0; border-radius: 8px 8px 0 0; padding: 0.4rem 0.9rem; cursor: pointer;
+}
+.itabs button[aria-selected="true"] { background: var(--term-bg); color: var(--term-fg); }
+.install-tabs .oneliner { border-top-left-radius: 0; }
+.install-tabs [hidden] { display: none; }
+
+/* Savings report */
+.report .stats {
+  display: grid; gap: 1.5rem 2rem; margin: 0 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.stat { border-top: 2px solid var(--border); padding-top: 0.8rem; position: relative; }
+.stat.real { border-top-color: var(--accent); }
+.stat .moon { position: absolute; right: 0; top: 0.8rem; }
+.stat strong { display: block; color: var(--muted); font: 800 clamp(2.2rem, 4vw, 3rem)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.stat.real strong { color: var(--accent); }
+.stat b { display: block; font: 700 1.1rem var(--font-display); margin: 0.45rem 0 0.2rem; }
+.stat > span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+.report-box { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.rtabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.6rem 0.8rem 0; border-bottom: 1px solid var(--border); }
+.rtabs button {
+  font: 700 0.95rem var(--font-body); color: var(--muted); background: transparent;
+  border: 0; border-bottom: 3px solid transparent; padding: 0.55rem 0.9rem; cursor: pointer;
+}
+.rtabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.rpanel { padding: 1.2rem clamp(0.9rem, 3vw, 1.8rem) 1.6rem; }
+.rpanel[hidden] { display: none; }
+.rpanel h3 { font: 700 1.05rem var(--font-display); margin: 1.6rem 0 0.7rem; }
+.rpanel h3:first-child { margin-top: 0; }
+.rpanel h3 small { font: 400 0.85rem var(--font-body); color: var(--muted); margin-left: 0.4rem; }
+.rpanel .two { display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+/* Bars: one hue, thin, rounded at the data end, labeled directly */
+.bars { list-style: none; margin: 0; padding: 0; }
+.bars li {
+  display: grid; align-items: center; gap: 0.2rem 0.8rem; padding: 0.3rem 0;
+  grid-template-columns: minmax(8rem, 15rem) 1fr 4.2rem;
+}
+.bars .lab small { display: block; color: var(--muted); font-size: 0.8rem; }
+.bars b { font: 800 1rem var(--font-display); color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+.track { display: block; height: 10px; background: var(--accent-soft); border-radius: 0 5px 5px 0; overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); background: var(--accent); border-radius: 0 4px 4px 0; }
+.js .rpanel:not(.on) .track i, .js .report:not(.seen) .track i { width: 0; }
+.js .rpanel.on .track i { transition: width 0.9s cubic-bezier(.2,.7,.2,1) calc(var(--n, 0) * 70ms); }
+@media (max-width: 560px) { .bars li { grid-template-columns: 1fr 3.6rem; } .bars .track { grid-column: 1 / -1; grid-row: 2; } }
+
+.bar-table td.bt { min-width: 11rem; white-space: nowrap; }
+.bar-table td.bt .track { display: inline-block; width: calc(100% - 4rem); vertical-align: middle; }
+.bar-table td.bt b { display: inline-block; width: 3.6rem; font: 800 1.05rem var(--font-display); color: var(--accent); text-align: right; vertical-align: middle; }
+
+/* Spread of per-case savings */
+.spread { position: relative; padding: 1.4rem 0 0; }
+.spread .axis { position: absolute; top: 0; left: 0; right: 0; height: 1rem; font-size: 0.75rem; color: var(--muted); }
+.spread .axis span { position: absolute; transform: translateX(-50%); }
+.spread .axis span:first-child { transform: none; }
+.spread .axis span:last-child { transform: translateX(-100%); }
+.spread .rail { position: relative; height: 18px; background: var(--accent-soft); border-radius: 4px; }
+.spread .band { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); background: var(--accent); opacity: 0.55; border-radius: 3px; }
+.spread .med { position: absolute; top: -4px; bottom: -4px; left: calc(var(--m) * 1% - 1.5px); width: 3px; background: var(--text); border-radius: 2px; }
+.js .report:not(.seen) .spread .band { width: 0; }
+.js .report.seen .spread .band { transition: width 1s cubic-bezier(.2,.7,.2,1); }
+.js .report:not(.seen) .spread .med { opacity: 0; }
+.js .report.seen .spread .med { transition: opacity 0.4s 0.9s; }
+.legend-line { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.4rem; vertical-align: -1px; }
+.sw.band { background: var(--accent); opacity: 0.55; }
+.sw.med { width: 3px; background: var(--text); border-radius: 2px; }
+
+/* Segmented bars (2px gap between fills) */
+.split { display: flex; gap: 2px; height: 34px; }
+.split i { display: block; flex: 0 0 calc(var(--w) * 1% - 2px); min-width: 3px; border-radius: 4px; overflow: hidden; white-space: nowrap; font: 700 0.85rem/34px var(--font-body); font-style: normal; padding: 0 0.7rem; }
+.split .kept { background: var(--accent-soft); color: var(--text); }
+.split .saved { background: var(--accent); color: #fff; }
+.split.four { height: 18px; }
+.split.four .s1 { background: var(--accent); }
+.split.four .s2 { background: var(--faint); }
+.split.four .s3 { background: var(--muted); opacity: 0.6; }
+.split.four .s4 { background: var(--text); }
+.js .report:not(.seen) .split i { flex-basis: 0; padding: 0; min-width: 0; }
+.js .report.seen .split i { transition: flex-basis 1s cubic-bezier(.2,.7,.2,1); }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0.7rem 0 0; padding: 0; font-size: 0.9rem; color: var(--muted); }
+.key b { color: var(--text); }
+.key .s1 { background: var(--accent); } .key .s2 { background: var(--faint); }
+.key .s3 { background: var(--muted); opacity: 0.6; } .key .s4 { background: var(--text); }
+
+/* Estimate */
+.est-in { display: grid; gap: 0.4rem; margin: 0 0 1.2rem; font-weight: 700; }
+.est-in input { width: 100%; accent-color: var(--accent); }
+.est-in output { font: 800 1.4rem var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.bars.est b { width: 6rem; }
+.bars.est li { grid-template-columns: minmax(8rem, 17rem) 1fr 6rem; }
+.bars.est .track i { transition: none; }
+@media (max-width: 560px) { .bars.est li { grid-template-columns: 1fr 6rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .report * { transition: none !important; }
+}
+.stat strong span { display: inline; color: inherit; font: inherit; }
+.install-tabs .oneliner code { white-space: normal; overflow-wrap: anywhere; }
+.rpanel .two h3 { margin-top: 1.6rem; }
+@media (max-width: 560px) {
+  .bar-table th:nth-child(3), .bar-table td:nth-child(3),
+  .bar-table th:nth-child(4), .bar-table td:nth-child(4) { display: none; }
+  .bar-table td.bt { min-width: 0; }
+}

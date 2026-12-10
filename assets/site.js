@@ -358,3 +358,85 @@ if ("IntersectionObserver" in window) {
 } else {
   anims.forEach(a => a.classList.add("on"));
 }
+
+// Savings report: bars, moons and numbers play when the section is first seen and again
+// whenever a tab is opened. Reduced motion, or no observer, shows the final state at once.
+(() => {
+  const report = document.querySelector("#savings.report");
+  if (!report) return;
+  const panels = [...report.querySelectorAll(".rpanel")];
+
+  const countUp = (el, ms) => {
+    const to = Number(el.dataset.count), dec = Number(el.dataset.dec || 0);
+    if (reduced) { el.textContent = to.toFixed(dec); return; }
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / ms);
+      el.textContent = (to * (1 - Math.pow(1 - t, 3))).toFixed(dec);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const waxMoon = (svg, ms) => {
+    const to = Number(svg.dataset.saved);
+    if (reduced) { drawMoon(svg, to); return; }
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / ms);
+      drawMoon(svg, to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (!reduced && "IntersectionObserver" in window) {
+    report.querySelectorAll(".moon.wax").forEach(svg => drawMoon(svg, 0));
+    report.querySelectorAll("[data-count]").forEach(el => { el.textContent = (0).toFixed(Number(el.dataset.dec || 0)); });
+  }
+
+  const play = scope => {
+    scope.querySelectorAll(".bars li, .bar-table tbody tr").forEach((row, i) => row.style.setProperty("--n", i));
+    scope.querySelectorAll(".moon.wax").forEach(svg => waxMoon(svg, 1000));
+    scope.querySelectorAll("[data-count]").forEach(el => countUp(el, 1000));
+  };
+
+  const open = panel => {
+    panels.forEach(p => p.classList.remove("on"));
+    void panel.offsetWidth;
+    panel.classList.add("on");
+    play(panel);
+  };
+  const current = () => panels.find(p => !p.hidden) || panels[0];
+
+  let seen = false;
+  const reveal = () => {
+    if (seen) return;
+    seen = true;
+    report.classList.add("seen");
+    play(report.querySelector(".stats"));
+    open(current());
+  };
+  if ("IntersectionObserver" in window && !reduced) {
+    new IntersectionObserver((entries, io) => {
+      if (entries.some(e => e.isIntersecting)) { reveal(); io.disconnect(); }
+    }, { threshold: 0.15 }).observe(report);
+  } else {
+    report.classList.add("seen");
+    panels.forEach(p => p.classList.add("on"));
+  }
+  report.querySelectorAll(".rtabs [role=tab]").forEach(tab =>
+    tab.addEventListener("click", () => { if (seen || reduced) requestAnimationFrame(() => open(current())); }));
+
+  // Estimate: tokens saved per day for the three scenarios.
+  const slider = report.querySelector("#est");
+  const out = report.querySelector("#est-out");
+  const update = () => {
+    const tokens = Number(slider.value);
+    out.textContent = fmt(tokens) + " tokens";
+    report.querySelectorAll(".bars.est li").forEach(li =>
+      li.querySelector("[data-est]").textContent = fmt(tokens * Number(li.dataset.p) / 100));
+  };
+  slider.addEventListener("input", update);
+  update();
+})();
