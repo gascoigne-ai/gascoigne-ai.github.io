@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gascoigne features</title>
+<meta name="description" content="What gascoigne does: retrieval, MCP, browser pages, re-runs, source files, the families and the experimental features.">
+<meta property="og:title" content="gascoigne features">
+<meta property="og:description" content="What gascoigne does: retrieval, MCP, browser pages, re-runs, source files, the families and the experimental features.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ECE4E2'/%3E%3Cpath d='M16 2A14 14 0 0 0 16 30A7 14 0 0 0 16 2Z' fill='%234A1A2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261210">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <radialGradient id="moon-lit" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fffdfb"/><stop offset=".6" stop-color="#ece4e2"/><stop offset="1" stop-color="#c9bcbf"/></radialGradient>
+    <radialGradient id="moon-dark" cx="60%" cy="60%" r="70%"><stop offset="0" stop-color="#4a1a2c"/><stop offset="1" stop-color="#2a0c17"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="night">
+<header class="top">
+  <a class="brand" href="../">
+    <svg class="moon" data-saved="0.85" width="28" height="28" aria-hidden="true"></svg>
+    gascoigne
+  </a>
+  <nav>
+    <a href="../#savings">Savings</a>
+    <a href="../features/">Features</a>
+    <a href="../sdk/">SDK</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="https://github.com/gascoigne-ai">GitHub</a>
+  </nav>
+</header>
+
+
+<section class="hero release-hero">
+  <div class="hero-text">
+    <h1><span>Features</span> <span>In detail.</span></h1>
+    <p class="lede">What it does with output, one panel each, then the sixteen families, the experimental features and the ideas it stands on.</p>
+  </div>
+</section>
+</div>
+
+<main>
+
+<section id="features">
+  <h2>What it does</h2>
+  <p class="intro">Each panel loops from what the agent would get without gascoigne to what it gets with it.</p>
+
+  <article class="feat">
+    <figure class="ba anim" role="img" aria-label="Animation. Before: the agent reads a shortened goroutine dump, 388 tokens, ending with a raw id. After: it asks gascoigne raw for goroutines 70 to 79 and gets three lines back from the 7,478-token original.">
+      <div class="ba-head">
+        <span class="sw"><span class="b">Agent reads the short version</span><span class="a">Agent asks for one detail</span></span>
+        <span class="sw cnt"><span class="b">388 tokens</span><span class="a">3 lines</span></span>
+      </div>
+      <div class="ba-body" aria-hidden="true">
+<pre class="b" data-lang="godump" data-hl><span class="tk-kw">goroutine 60 [chan receive, 9 minutes]:</span>
+  <span class="tk-num">+39 more on this stack</span>: 61 62 63 …
+<span class="tk-com">… 13 standard library frames omitted</span>
+<span class="tk-err">FAIL  example.com/shop/sync  600.021s</span>
+<span class="h">[gascoigne: optimized 7478→388 tokens
+ · full: gascoigne raw 17415a92]</span></pre>
+<pre class="a" data-lang="godump" data-hl><span class="p">$ gascoigne raw 17415a92 \
+    -grep 'goroutine 7[0-9] ' -C 1</span>
+95-
+<span class="k">96:goroutine 70 [chan receive, 9 minutes]:</span>
+117-example.com/shop/sync.(*worker).<span class="tk-fn">loop</span>(0xc00020a000)</pre>
+      </div>
+      <figcaption class="legend">Real output from the goroutine dump at the top of the page. The 7,478-token original stays in the local ledger.</figcaption>
+    </figure>
+    <div class="feat-copy">
+      <h3>Lossless by retrieval</h3>
+      <p>Originals go to a local ledger before anything is shortened, and each shortened output ends with its
+        id. When the agent needs a detail that was folded away, it asks for just that part, by grep, query or
+        line range, instead of re-running the command.</p>
+      <p>Sources whose originals keep being fetched reach the agent whole next time, and output that would save less than its own hint costs is left as it is.</p>
+      <p class="fact">7,478 → 388 tokens, original one call away</p>
+    </div>
+  </article>
+
+  <article class="feat" id="mcp">
+    <figure class="ba anim" role="img" aria-label="Animation. Before: an MCP server lists all 30 tool definitions, about 5,200 tokens. After: 5 tools listed plus search_tools and call_tool, about 1,200 tokens; the other 25 load on request.">
+      <div class="ba-head">
+        <span class="sw"><span class="b">Tool list before: 30 definitions</span><span class="a">After: 5 listed + search_tools, call_tool</span></span>
+        <span class="sw cnt"><span class="b">~5,200 tokens</span><span class="a">~1,200 tokens</span></span>
+      </div>
+      <div class="ba-body" aria-hidden="true">
+        <div class="b chips">
+          <span>create_issue</span><span>get_issue</span><span>list_issues</span><span>add_comment</span><span>search_code</span>
+          <span>update_issue</span><span>close_issue</span><span>add_label</span><span>remove_label</span><span>list_labels</span>
+          <span>assign_user</span><span>list_users</span><span>get_user</span><span>list_prs</span><span>get_pr</span>
+          <span>create_pr</span><span>merge_pr</span><span>review_pr</span><span>list_branches</span><span>create_branch</span>
+          <span>delete_branch</span><span>get_file</span><span>put_file</span><span>list_commits</span><span>get_commit</span>
+          <span>list_releases</span><span>create_release</span><span>list_tags</span><span>get_workflow</span><span>run_workflow</span>
+        </div>
+        <div class="a chips">
+          <span>create_issue</span><span>get_issue</span><span>list_issues</span><span>add_comment</span><span>search_code</span>
+          <span class="new">search_tools</span><span class="new">call_tool</span>
+          <p class="chips-note">The other 25 load on request: <code>search_tools</code> names them, <code>call_tool</code> runs one.</p>
+        </div>
+      </div>
+      <figcaption class="legend">Illustrative tool names. Token counts from the docs: a 30-tool server with 25 tools left out.</figcaption>
+    </figure>
+    <div class="feat-copy">
+      <h3>MCP servers, trimmed</h3>
+      <p><code>gascoigne mcp-proxy</code> sits in front of any stdio MCP server. It shortens the server's text
+        results and compacts tool schemas, keeping every constraint.</p>
+      <p>Tools you never call can load on request: the agent still sees their names and asks for one when a
+        task needs it. A session's tool list never changes, so the prompt cache holds.</p>
+      <p class="fact">About 5,200 → 1,200 tokens of tool definitions</p>
+    </div>
+  </article>
+
+  <article class="feat" id="browser">
+    <figure class="ba anim" role="img" aria-label="Animation. Before: a browser accessibility snapshot with a long run of menu links, 6,569 tokens. After: the head and tail of the run, the heading and the read-more link stay with their refs; the middle links fold into one line. 2,601 tokens.">
+      <div class="ba-head">
+        <span class="sw"><span class="b">Accessibility snapshot</span><span class="a">What the agent reads</span></span>
+        <span class="sw cnt"><span class="b">6,569 tokens</span><span class="a">2,601 tokens</span></span>
+      </div>
+      <div class="ba-body" aria-hidden="true">
+<pre class="b" data-lang="aria" data-hl>- <span class="tk-kw">navigation</span> [<span class="tk-num">ref=e8</span>]:
+  - <span class="tk-kw">link</span> <span class="tk-str">"World"</span> [<span class="tk-num">ref=e15</span>]
+  - <span class="tk-kw">link</span> <span class="tk-str">"Business"</span> [<span class="tk-num">ref=e17</span>]
+  - <span class="tk-kw">link</span> <span class="tk-str">"Technology"</span> [<span class="tk-num">ref=e19</span>]
+  - <span class="tk-kw">link</span> <span class="tk-str">"Science"</span> [<span class="tk-num">ref=e21</span>]
+  - <span class="tk-kw">link</span> <span class="tk-str">"Sport"</span> [<span class="tk-num">ref=e23</span>]
+- <span class="tk-kw">heading</span> <span class="tk-str">"Chip makers rally"</span> [<span class="tk-num">ref=e61</span>]
+- <span class="tk-kw">link</span> <span class="tk-str">"Read more"</span> [<span class="tk-num">ref=e64</span>]</pre>
+<pre class="a" data-lang="aria" data-hl>- <span class="tk-kw">navigation</span> [<span class="tk-num">ref=e8</span>]:
+  - <span class="tk-kw">link</span> <span class="tk-str">"World"</span> [<span class="k">ref=e15</span>]
+  <span class="h">… 3 more links</span>
+  - <span class="tk-kw">link</span> <span class="tk-str">"Sport"</span> [<span class="k">ref=e23</span>]
+- <span class="tk-kw">heading</span> <span class="tk-str">"Chip makers rally"</span> [<span class="k">ref=e61</span>]
+- <span class="tk-kw">link</span> <span class="tk-str">"Read more"</span> [<span class="k">ref=e64</span>]</pre>
+      </div>
+      <figcaption class="legend">Illustrative snapshot. Token counts from the Playwright snapshot in the eval.</figcaption>
+    </figure>
+    <div class="feat-copy">
+      <h3>Browser pages, still clickable</h3>
+      <p>Browser tools return the page as an accessibility tree, mostly menus. gascoigne keeps the head, the
+        tail and whatever matches your <code>query</code>, and every kept <code>ref</code> stays, so the agent
+        can still click what it sees.</p>
+      <p>Fetched HTML becomes markdown with the article kept and the chrome dropped: the Go release history
+        page, 37k tokens of HTML, comes back at about 4k with a query.</p>
+      <p class="fact">6,569 → 2,601 tokens, every kept ref valid</p>
+    </div>
+  </article>
+
+  <article class="feat">
+    <figure class="ba anim" role="img" aria-label="Animation. Before: the first test run shows a failure in full, seven lines. After: on a re-run in the same session the five lines already seen become one line pointing at the previous run, and only the new failure is shown.">
+      <div class="ba-head">
+        <span class="sw"><span class="b">First run</span><span class="a">Re-run after an edit</span></span>
+        <span class="sw cnt"><span class="b">7 lines</span><span class="a">5 lines</span></span>
+      </div>
+      <div class="ba-body" aria-hidden="true">
+<pre class="b" data-lang="gotest" data-hl><span class="p">$ go test ./parser/</span>
+<span class="tk-err">--- FAIL: TestParse (0.00s)</span>
+    <span class="tk-path">parse_test.go:41</span>: unexpected <span class="tk-str">"}"</span>
+    <span class="tk-path">parse_test.go:58</span>: got 2 nodes, want 3
+    <span class="tk-path">parse_test.go:73</span>: missing quote
+    <span class="tk-path">parse_test.go:90</span>: bad indent
+<span class="tk-err">FAIL</span></pre>
+<pre class="a" data-lang="gotest" data-hl><span class="p">$ go test ./parser/</span>
+<span class="h">[↑ 5 lines as in the previous run, from "--- FAIL: TestParse"]</span>
+<span class="k">--- FAIL: TestLexer (0.00s)</span>
+    <span class="tk-path">lexer_test.go:22</span>: got EOF, want IDENT
+<span class="tk-err">FAIL</span></pre>
+      </div>
+      <figcaption class="legend">Illustrative output. The one-line marker is gascoigne's real format.</figcaption>
+    </figure>
+    <div class="feat-copy">
+      <h3>Re-runs show only what changed</h3>
+      <p>Agents re-run tests and builds after every edit. When the same command runs again in the session
+        (within 20 minutes), runs of 4+ lines that one of the last 3 outputs already showed become one line,
+        so only what changed is read again.</p>
+      <p class="fact">For test, build, task, pkg, log, search and vcs output</p>
+    </div>
+  </article>
+
+  <article class="feat">
+    <figure class="ba anim" role="img" aria-label="Animation. Before: an excerpt of Python's json/decoder.py, 3,220 tokens for the file. After: its outline, 579 tokens; a docstring and a function body become markers naming their line ranges, signatures stay byte-exact.">
+      <div class="ba-head">
+        <span class="sw"><span class="b">cat json/decoder.py (excerpt)</span><span class="a">Outline</span></span>
+        <span class="sw cnt"><span class="b">3,220 tokens</span><span class="a">579 tokens</span></span>
+      </div>
+      <div class="ba-body" aria-hidden="true">
+<pre class="b" data-lang="py" data-hl><span class="tk-kw">class</span> <span class="tk-fn">JSONDecodeError</span>(ValueError):
+    <span class="tk-str">"""Subclass of ValueError with the following</span>
+    additional properties:
+
+    msg: The unformatted error message
+    doc: The JSON document being parsed
+    …
+    <span class="tk-kw">def</span> <span class="tk-fn">__init__</span>(self, msg, doc, pos):
+        lineno = doc.<span class="tk-fn">count</span>(<span class="tk-str">'\n'</span>, <span class="tk-num">0</span>, pos) + <span class="tk-num">1</span>
+        colno = pos - doc.<span class="tk-fn">rfind</span>(<span class="tk-str">'\n'</span>, <span class="tk-num">0</span>, pos)
+        …</pre>
+<pre class="a" data-lang="py" data-hl><span class="h"># outline: 8 bodies elided (cat_mode=full for complete source)</span>
+<span class="tk-kw">class</span> <span class="tk-fn">JSONDecodeError</span>(ValueError):
+    <span class="tk-str">"""Subclass of ValueError with the following</span>
+    additional properties:
+    <span class="h"># … docstring L22-29</span>
+    <span class="tk-com"># Note that this exception is used from _json</span>
+    <span class="tk-kw">def</span> <span class="tk-fn">__init__</span>(self, msg, doc, pos):
+        <span class="h"># … L32-40</span>
+
+    <span class="tk-kw">def</span> <span class="tk-fn">__reduce__</span>(self):</pre>
+      </div>
+      <figcaption class="legend">Based on the outline example in the docs; token counts for the whole file. Long lines are wrapped here.</figcaption>
+    </figure>
+    <div class="feat-copy">
+      <h3>Big source files, safe to edit from</h3>
+      <p>Source files only lose whole lines: comments and, in big files, long function bodies. Kept lines are
+        byte-exact and every gap names the lines it stands for, so the agent can edit from what it read.</p>
+      <p><code>gascoigne show file.go:Func</code> reads one function with its doc comment.</p>
+      <p class="fact">35,098 → 9,363 tokens on Go's <code>net/http/server.go</code></p>
+    </div>
+  </article>
+
+  <article class="feat" id="dashboard">
+    <figure class="shot-fig">
+      <picture>
+        <source srcset="../assets/dashboard-dark.png?v=20261016" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="../assets/dashboard-light.png?v=20261016" width="1600" height="1319" loading="lazy"
+          alt="The gascoigne dashboard: savings over time, top commands and optimizers, and a list of recent runs.">
+      </picture>
+    </figure>
+    <div class="feat-copy">
+      <h3>Watch it work</h3>
+      <p><code>gascoigne dashboard</code> opens a live view in your browser: savings per day, command and
+        optimizer, every run as it happens, and any run's original side by side with what the agent read.
+        Tables are grouped into tabs, and experimental features that are on get their own panel.</p>
+      <p><code>gascoigne gain</code> prints the same in the terminal, with cost.</p>
+      <p class="fact">Its moon shows your savings rate</p>
+      <p class="fine">Screenshot: the dashboard after <code>gascoigne eval -record</code> on the eval fixtures. Every case runs twice there, so run counts are doubled.</p>
+    </div>
+  </article>
+</section>
+
+<section id="families">
+  <h2>One knife, sixteen blades</h2>
+  <p class="intro">gascoigne carries a blade for each job and folds out the right one on its own. It
+    recognizes output by family and tool (over 150 tools and formats), then hands it to the engine that knows
+    what that output is for. Stack traces fold the same way in every family.</p>
+  <dl class="families">
+    <div><dt>test</dt><dd><span class="does">keeps failures and the summary, counts the passes.</span> <span class="tools">go, jest, vitest, bun, mocha, deno, pytest, cargo, rspec, maven, dotnet, JUnit XML, coverage</span></dd></div>
+    <div><dt>build</dt><dd><span class="does">groups diagnostics by file and rule.</span> <span class="tools">go, tsc, eslint, golangci, ruff, mypy, rustc, gcc, clang, javac, dotnet, vite, webpack, docker, SARIF</span></dd></div>
+    <div><dt>pkg</dt><dd><span class="does">drops progress and downloads, folds warnings by kind.</span> <span class="tools">npm, pnpm, yarn, bun, pip, uv, poetry, go mod, cargo, apt, dnf, brew</span></dd></div>
+    <div><dt>task</dt><dd><span class="does">folds tasks that passed or came from cache.</span> <span class="tools">nx, turbo, make, just, gradle, compose, CI logs</span></dd></div>
+    <div><dt>vcs</dt><dd><span class="does">shows edits as word diffs, folds lockfiles and moved blocks.</span> <span class="tools">git status, log, diff, blame and branch; gh</span></dd></div>
+    <div><dt>search</dt><dd><span class="does">groups matches by file and merges identical lines.</span> <span class="tools">grep, rg, ag, git grep</span></dd></div>
+    <div><dt>fs</dt><dd><span class="does">summarizes listings, drops comments and outlines big source files.</span> <span class="tools">ls, tree, find, du, df, source files</span></dd></div>
+    <div><dt>table</dt><dd><span class="does">hoists constant columns, keeps unhealthy rows.</span> <span class="tools">ps, ss, lsof, top, systemctl, docker, any aligned or boxed table</span></dd></div>
+    <div><dt>data</dt><dd><span class="does">compacts JSON and YAML, samples repeated records.</span> <span class="tools">JSON, NDJSON, YAML, CSV, XML, TOML lockfiles, Jupyter notebooks</span></dd></div>
+    <div><dt>log</dt><dd><span class="does">folds lines into templates with counts, keeps errors and outliers.</span> <span class="tools">app, journald, syslog, docker, kubectl, access logs, CloudWatch, GCP, Azure</span></dd></div>
+    <div><dt>doc</dt><dd><span class="does">drops badges and tables of contents, keeps whole sections.</span> <span class="tools">markdown, rst, man, <code>--help</code></span></dd></div>
+    <div><dt>web</dt><dd><span class="does">keeps the article, drops menus and chrome.</span> <span class="tools">HTML to markdown, HTTP responses, browser accessibility snapshots</span></dd></div>
+    <div><dt>db</dt><dd><span class="does">prunes EXPLAIN to its costly nodes, results as tables.</span> <span class="tools">psql, mysql, sqlite, EXPLAIN, redis, mongosh, migrations</span></dd></div>
+    <div><dt>k8s</dt><dd><span class="does">prunes <code>managedFields</code> and defaults, keeps unhealthy items.</span> <span class="tools">kubectl, helm</span></dd></div>
+    <div><dt>infra</dt><dd><span class="does">folds refresh and progress, keeps what a plan changes.</span> <span class="tools">terraform, tofu, pulumi, ansible, cdk</span></dd></div>
+    <div><dt>cloud</dt><dd><span class="does">strips pagination tokens, metadata and etags.</span> <span class="tools">aws, gcloud, az</span></dd></div>
+  </dl>
+</section>
+
+<section id="experimental" class="band">
+  <h2>Experimental, off by default</h2>
+  <p class="intro">Four features that are not stable yet. Each stays off until you turn it on with
+    <code>gascoigne setup -experimental</code>, which asks about each one with an example and its impact.</p>
+  <dl class="cards">
+    <div><dt>prose</dt><dd>A small local language model, on CUDA, CoreML or the CPU with no Python, drops
+      low-value words from long paragraphs. Numbers, paths, flags and code stay; tables, lists and command
+      output are left alone. Lossy, about 8–10% fewer tokens on prose-heavy text, and the original is one
+      <code>gascoigne raw</code> away. <a href="../releases/0.5.0/">See it work</a>.</dd></div>
+    <div><dt>prompts</dt><dd>Lists the instruction text your agents send with every request and prices it.</dd></div>
+    <div><dt>learn</dt><dd>Proposes instruction lines from habits that cost context, such as commands run
+      again for output that was already shortened.</dd></div>
+    <div><dt>continuity</dt><dd>After a compaction or resume, Claude gets a short snapshot: its last request,
+      open tasks, edited files and failed commands.</dd></div>
+  </dl>
+</section>
+
+<section id="inspirations">
+  <h2>Standing on good ideas</h2>
+  <p class="intro">gascoigne takes inspiration and uplifts techniques from projects that showed what agents waste and how to win it back.
+    Each is worth a look on its own.</p>
+  <ul class="credits">
+    <li><a href="https://github.com/rtk-ai/rtk">rtk</a>
+      <p>Filtering command output through an agent hook, and a <code>gain</code> report of what it saved.</p></li>
+    <li><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a>
+      <p>Reversible compression: originals kept locally for the model to retrieve, and a proxy in front of the LLM API.</p></li>
+    <li><a href="https://github.com/mksglu/context-mode">context-mode</a>
+      <p>Keeping large tool output out of the context window, with a local index the agent can search instead.</p></li>
+    <li><a href="https://github.com/JuliusBrussee/caveman">caveman</a>
+      <p>Tokens the agent writes count too: terse replies, technical detail intact.</p></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <svg class="moon" data-saved="0.95" width="22" height="22" aria-hidden="true"></svg>
+  <p>gascoigne is open source under the <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/LICENSE">Apache License 2.0</a>.
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli">Source</a>,
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/docs/agents.md">agents guide</a> and
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/docs/cli.md">CLI reference</a>.</p>
+</footer>
+
+<script src="../assets/site.js?v=20261210"></script>
+</body>
+</html>

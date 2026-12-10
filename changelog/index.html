@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gascoigne changelog</title>
+<meta name="description" content="Every gascoigne release, newest first.">
+<meta property="og:title" content="gascoigne changelog">
+<meta property="og:description" content="Every gascoigne release, newest first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ECE4E2'/%3E%3Cpath d='M16 2A14 14 0 0 0 16 30A7 14 0 0 0 16 2Z' fill='%234A1A2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261210">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <radialGradient id="moon-lit" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fffdfb"/><stop offset=".6" stop-color="#ece4e2"/><stop offset="1" stop-color="#c9bcbf"/></radialGradient>
+    <radialGradient id="moon-dark" cx="60%" cy="60%" r="70%"><stop offset="0" stop-color="#4a1a2c"/><stop offset="1" stop-color="#2a0c17"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="night">
+<header class="top">
+  <a class="brand" href="../">
+    <svg class="moon" data-saved="0.85" width="28" height="28" aria-hidden="true"></svg>
+    gascoigne
+  </a>
+  <nav>
+    <a href="../#savings">Savings</a>
+    <a href="../features/">Features</a>
+    <a href="../sdk/">SDK</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="https://github.com/gascoigne-ai">GitHub</a>
+  </nav>
+</header>
+
+
+<section class="hero release-hero">
+  <div class="hero-text">
+    <h1><span>Changelog</span> <span>Every release.</span></h1>
+    <p class="lede">What changed in each version, newest first. The full technical list is in the repository changelog.</p>
+  </div>
+</section>
+</div>
+
+<main>
+
+<section id="changelog" class="log">
+  <h2>Releases</h2>
+  <details class="release" open>
+    <summary>
+      <h3>0.12.2</h3>
+      <p class="fine"><time datetime="2026-12-10">10 December 2026</time>, smaller MCP processes, one web optimizer and honest numbers</p>
+    </summary>
+    <ul>
+      <li><strong>Install in one paste.</strong> The page leads with Homebrew: <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne &amp;&amp; gascoigne setup --all</code>.</li>
+      <li><strong>Realistic numbers.</strong> The README and this page show the eval (437 cases, 80.9% of tokens, median 62.1%) next to our own sessions: 27.5% of tool output over 21,820 runs.</li>
+      <li><strong>The dashboard flags MCP requests</strong> in Recent runs, and <code>mcp</code> and <code>mcp-proxy</code> send results to the background server instead of each loading the optimizers.</li>
+      <li><strong><code>html</code>, <code>http</code>, <code>aria</code> and <code>websearch</code> are one optimizer, <code>web</code>.</strong> Your config keeps loading; the first run rewrites it (previous file: <code>config.yaml.bak</code>).</li>
+      <li><strong>Prices are current</strong> for the newest OpenAI and Gemini models.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.12.2/">What's new in 0.12.2</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.12.2">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.12.1</h3>
+      <p class="fine"><time datetime="2026-12-02">2 December 2026</time>, Homebrew install and a lighter MCP bridge</p>
+    </summary>
+    <ul>
+      <li><strong>Install with Homebrew.</strong> <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne</code> on macOS and Linux; each release updates the formula.</li>
+      <li><strong>A lighter MCP bridge.</strong> The prose model loads on the first paragraph, not at start, so each <code>gascoigne mcp</code> process no longer holds about 860MB.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.12.1/">What's new in 0.12.1</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.12.1">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.12.0</h3>
+      <p class="fine"><time datetime="2026-11-23">23 November 2026</time>, the last minor before GA: shorter compound lines, auto mode without retries</p>
+    </summary>
+    <ul>
+      <li><strong>Auto mode needs no retries.</strong> The hook approves its own rewrite when Claude Code runs in auto mode; other modes keep their prompts.</li>
+      <li><strong>Compound lines and git history.</strong> <code>make &amp;&amp; go test ./...; git status</code> is shortened per command, and <code>git merge</code>, <code>rebase</code>, <code>cherry-pick</code>, <code>commit</code>, <code>checkout</code> and <code>stash pop</code> fold their stat bars.</li>
+      <li><strong>The ledger records how a command ended.</strong> Exit code, run time and working directory; <code>gain -pipeline</code> and <code>-by pipeline</code> filter and group by pipeline.</li>
+      <li><strong>SDKs 0.12.0.</strong> Python, TypeScript and Rust decode server answers into typed models.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.12.0/">What's new in 0.12.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.12.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.11.0</h3>
+      <p class="fine"><time datetime="2026-11-05">5 November 2026</time>, a safer pricing setup, and an SDK that counts tokens</p>
+    </summary>
+    <ul>
+      <li><strong>Safer setup.</strong> The setup page can no longer set a price file, URL, header variable or command: those are set only in a terminal with <code>gascoigne pricing set</code>, and are checked harder.</li>
+      <li><strong>The SDK counts tokens.</strong> The <code>costs</code> call and <code>pricing</code> option of 0.10.0 are removed; <code>totals</code>, <code>runs</code> and the in-memory ledger stay.</li>
+      <li><strong>SDKs 0.11.0.</strong> Update the SDK together with the CLI: the native library is now ABI 3.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.11.0/">What's new in 0.11.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.11.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.10.0</h3>
+      <p class="fine"><time datetime="2026-11-05">5 November 2026</time>, your own optimizer, your own prices</p>
+    </summary>
+    <ul>
+      <li><strong>Bring your own optimizer.</strong> A program of yours can shorten the output of the commands you route to it (text, JSON or RPC). It is read from your own config only, never from a project's.</li>
+      <li><strong>Plan or API, found out for you.</strong> Agents on a flat plan stay out of the dollar figures, and <code>gascoigne pricing</code> sets prices of your own.</li>
+      <li><strong>Automatic or manual MCP.</strong> <code>install -mcp manual</code> leaves the calls to your agent; automatic stays the default.</li>
+      <li><strong>Shorter results and guide.</strong> Shortened output ends with <code>[raw:&lt;id&gt;]</code> only, and the usage guide is short only.</li>
+      <li><strong>SDKs 0.10.0.</strong> They read totals, runs and costs from your app, and can keep the ledger in memory.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.10.0/">What's new in 0.10.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.10.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.9.1</h3>
+      <p class="fine"><time datetime="2026-11-02">2 November 2026</time>, a crash fixed in the hook</p>
+    </summary>
+    <ul>
+      <li><strong>No more crash on <code>gh pr checks</code>.</strong> The hook failed on tables whose rows have different lengths. Your agent now gets the shortened table instead of an error.</li>
+      <li><strong>SDKs 0.9.1.</strong> Python, TypeScript, Go, Java, .NET and Rust, with native demos for every Python and TypeScript framework and Spring AI.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.9.1/">What's new in 0.9.1</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.9.1">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.9.0</h3>
+      <p class="fine"><time datetime="2026-11-02">2 November 2026</time>, shorter logs, and the SDKs can run without a server</p>
+    </summary>
+    <ul>
+      <li><strong>SDKs run inside your app (native mode).</strong> No server and no CLI to install: the library does the work in your process. Easier to ship and faster per call.</li>
+      <li><strong>Logs shrink further.</strong> Lines that differ only in a host or user now fold together, spikes and bursts are called out, and an error code such as <code>status=503</code> is no longer lost among <code>status=200</code> lines.</li>
+      <li><strong>Sources your agent keeps re-reading get gentler treatment.</strong> If the agent fetches the whole original after a short result, that source is shortened less next time instead of being skipped. <code>gain -refetch</code> shows how often it happens.</li>
+      <li><strong>MCP review fixes things for you.</strong> It lists tools nobody called this week and can set them to load on request (<code>mcp-review -optimize</code> or one button). Fewer tool definitions in every request, nothing removed.</li>
+      <li><strong>Try settings on real sessions.</strong> <code>replay -set</code> compares two settings on the same transcripts, and <code>context</code> advises when a 1-hour cache would save money.</li>
+      <li><strong>One thing to check:</strong> a source is bypassed after 2 failures now (it was 1), and <code>optimizers: []</code> replaces the removed <code>passthrough</code>.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.9.0/">What's new in 0.9.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.9.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.8.0</h3>
+      <p class="fine"><time datetime="2026-11-01">1 November 2026</time>, fewer tokens from the session itself</p>
+    </summary>
+    <ul>
+      <li><strong>Screenshots cost less.</strong> Large images the agent reads are scaled down before the model sees them. The original is kept.</li>
+      <li><strong>Piped commands are shortened too.</strong> <code>cmd | grep</code>, <code>jq</code>, <code>sort</code> and similar no longer escape optimization, and the exit status stays right.</li>
+      <li><strong>Big contexts get tighter output.</strong> When the conversation grows, results shrink more, and you get a note about the context size.</li>
+      <li><strong>One bad run no longer blocks a source for good.</strong> A source is skipped only after 2 failures within 24 hours.</li>
+      <li><strong>Per-project settings.</strong> Put a <code>.gascoigne.yaml</code> in a repo and it applies there only.</li>
+      <li><strong>30 more kinds of output understood:</strong> Node and Deno stack traces, eslint, cargo and ruff diagnostics, <code>kubectl apply</code>, <code>dmesg</code>, lockfiles, dependency trees, coverage tables, <code>docker pull</code>, git history commands, terraform, web search results.</li>
+      <li><strong>See where the money goes.</strong> New costs and context pages in the dashboard, and rerequest columns in <code>gain</code>.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.8.0/">What's new in 0.8.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.8.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.7.2</h3>
+      <p class="fine"><time datetime="2026-10-22">22 October 2026</time>, quoted env assignments in the hook</p>
+    </summary>
+    <ul>
+      <li><strong>Commands with quoted env values work again.</strong> Lines like <code>DATABASE_URL="postgres://app@localhost/app?sslmode=disable" go test ./...</code> failed with &ldquo;executable not found&rdquo;; they now run and are shortened.</li>
+      <li><strong>No double wrapping.</strong> A line the hook already rewrote is left alone, and shell builtins such as <code>command</code>, <code>exec</code> and <code>time</code> are not wrapped.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.7.2/">What's new in 0.7.2</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.7.2">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.7.1</h3>
+      <p class="fine"><time datetime="2026-10-19">19 October 2026</time>, costs page, faster release notices</p>
+    </summary>
+    <ul>
+      <li><strong>Costs page.</strong> See what your agents spend and what gascoigne saved, over long periods and per session.</li>
+      <li><strong>Hear about updates sooner.</strong> New releases are noticed within 15 minutes.</li>
+      <li><strong>Readable <code>make eval</code>.</strong> A banner per suite, savings bars and a final summary.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.7.1/">What's new in 0.7.1</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.7.1">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.7.0</h3>
+      <p class="fine"><time datetime="2026-10-16">16 October 2026</time>, more tools, less noise</p>
+    </summary>
+    <ul>
+      <li><strong>Simpler <code>gain</code>.</strong> It prints the essentials by default; <code>-full</code> shows everything, and flags let you filter and export CSV.</li>
+      <li><strong>History that lasts.</strong> Old runs are rolled into daily totals that are kept forever, so your savings history is not lost after a year.</li>
+      <li><strong>Many more tools recognised.</strong> Build, test and package-manager output of dozens of tools is shortened, stack traces fold runtime frames, and source outlines cover more languages.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.7.0/">What's new in 0.7.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.7.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.6.1</h3>
+      <p class="fine"><time datetime="2026-10-14">14 October 2026</time>, savings net of rerequests</p>
+    </summary>
+    <ul>
+      <li><strong>Honest savings.</strong> When the agent asks again for the original, that run counts as a cost, not a saving, so the numbers you see are net. Old history is converted on first start.</li>
+      <li><strong>Better dashboard.</strong> A per-day chart of optimized versus rerequested runs, and a feed you can filter by outcome.</li>
+      <li><strong>Retention you can set.</strong> Originals stay 30 days, run statistics a year. Also fixed: <code>gascoigne tokens</code> hanging and a git branch crash.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.6.1/">What's new in 0.6.1</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.6.1">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.6.0</h3>
+      <p class="fine"><time datetime="2026-10-14">14 October 2026</time>, pick your prose model</p>
+    </summary>
+    <ul>
+      <li><strong>Choose the prose model.</strong> A general one (274 MB) or one tuned for tool output, logs and code (563 MB). Setup asks, downloads it and checks its files.</li>
+      <li><strong>Progress while downloading.</strong> Models install into their own folders; run <code>gascoigne prose install</code> again if you used 0.5.0.</li>
+      <li><strong>For framework developers.</strong> A <code>/sdk/v1</code> API for the agent SDKs, a tiny Alpine Docker image, and plainer dashboard labels.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.6.0/">What's new in 0.6.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.6.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.5.0</h3>
+      <p class="fine"><time datetime="2026-10-13">13 October 2026</time>, prose compression with a local model</p>
+    </summary>
+    <ul>
+      <li><strong>Shorter prose, on your machine.</strong> An experimental local model drops low-value words from long text and markdown. Numbers, paths, flags, code and links stay, and the original is kept. No Python, no cgo.</li>
+      <li><strong>Easy to try.</strong> <code>gascoigne prose install</code> and <code>status</code>; setup downloads the model with its checksums shown.</li>
+      <li><strong>See it in the dashboard.</strong> A &minus;N tag on shortened runs and an Experiments panel; <code>eval -record</code> puts eval runs there too.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.5.0/">What's new in 0.5.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.5.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.4.1</h3>
+      <p class="fine"><time datetime="2026-10-13">13 October 2026</time>, the release notice works again</p>
+    </summary>
+    <ul>
+      <li><strong>Update notices work.</strong> The daily check read the website at its old address and never told you about a new version. It reads the new one now.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.4.1/">What's new in 0.4.1</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.4.1">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.4.0</h3>
+      <p class="fine"><time datetime="2026-10-13">13 October 2026</time>, binaries for every system</p>
+    </summary>
+    <ul>
+      <li><strong>Download and run.</strong> Prebuilt archives for Linux, macOS and Windows (amd64, arm64) with checksums on every GitHub release.</li>
+      <li><strong><code>gascoigne context</code>.</strong> Shows where conversation size and cache rewrites cost you money.</li>
+      <li><strong>Weekly MCP review.</strong> Which servers you use, and how to switch one off.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.4.0/">What's new in 0.4.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.4.0">release notes and downloads</a></p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.3.0</h3>
+      <p class="fine"><time datetime="2026-10-12">12 October 2026</time>, setting up and keeping up to date</p>
+    </summary>
+    <ul>
+      <li><strong>Setup you control.</strong> A page in your browser (or <code>gascoigne setup</code>) asks first; nothing about your agents changes before you answer.</li>
+      <li><strong>Upgrades fix themselves.</strong> <code>gascoigne upgrade</code> rewrites stale or lost hooks, rules and commands and moves your config to the new template.</li>
+      <li><strong>Clearer help.</strong> <code>gascoigne doctor</code> in plain words, and agents found on your machine are offered, not installed.</li>
+      <li><strong>Experiments, opt in.</strong> Continuity, learn and prompts are turned on from setup, each with an example and its impact.</li>
+      <li><strong>Dashboard.</strong> Savings by model family, and every table sorts and filters. A once-a-day release notice you can switch off.</li>
+    </ul>
+    <p class="fine"><a href="../releases/0.3.0/">What's new in 0.3.0</a>,
+      <a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.3.0">release notes and downloads</a>
+      or the full <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/CHANGELOG.md">changelog</a>.</p>
+  </details>
+  <details class="release">
+    <summary>
+      <h3>0.2.1</h3>
+      <p class="fine"><time datetime="2026-10-12">12 October 2026</time>, first release</p>
+    </summary>
+    <ul>
+      <li><strong>Shorter tool output.</strong> 16 engines across 110+ tools and formats: verbose output shrinks 70&ndash;99%, a typical coding session&rsquo;s tool output 4&ndash;27%.</li>
+      <li><strong>Works with your agent.</strong> <code>wrap</code> and <code>install</code> for Claude Code, Codex, Gemini CLI, opencode, pi and Cursor; <code>uninstall</code> removes everything.</li>
+      <li><strong>MCP and API proxies.</strong> Shortens results from MCP servers and tool results inside LLM requests.</li>
+      <li><strong>Nothing is lost.</strong> Every original is kept locally and read back with <code>gascoigne raw</code>.</li>
+      <li><strong>See the effect.</strong> A live dashboard, <code>gain</code> with cost, and exact token counts with <code>tokens</code>.</li>
+      <li><strong>One file.</strong> Static binaries for Linux, macOS and Windows, Apache License 2.0.</li>
+    </ul>
+    <p class="fine"><a href="https://github.com/gascoigne-ai/gascoigne-cli/releases/tag/v0.2.1">Release notes and downloads</a>
+      or the full <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/CHANGELOG.md">changelog</a>.</p>
+  </details>
+</section>
+</main>
+
+<footer>
+  <svg class="moon" data-saved="0.95" width="22" height="22" aria-hidden="true"></svg>
+  <p>gascoigne is open source under the <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/LICENSE">Apache License 2.0</a>.
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli">Source</a>,
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/docs/agents.md">agents guide</a> and
+    <a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/docs/cli.md">CLI reference</a>.</p>
+</footer>
+
+<script src="../assets/site.js?v=20261210"></script>
+</body>
+</html>

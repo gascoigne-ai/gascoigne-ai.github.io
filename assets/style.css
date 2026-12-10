@@ -809,3 +809,10 @@ code.cmd { display: block; width: max-content; max-width: 100%; overflow-x: auto
   .bar-table th:nth-child(4), .bar-table td:nth-child(4) { display: none; }
   .bar-table td.bt { min-width: 0; }
 }
+
+/* Short feature list and links to subpages */
+.feat-list { list-style: none; padding: 0; }
+.feat-list li { padding: 1rem 0 1.1rem; border-top: 2px solid var(--accent); }
+.feat-list h3 { font: 800 1.25rem var(--font-display); letter-spacing: -0.01em; margin: 0 0 0.3rem; }
+.feat-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.more-link { margin: 1rem 0 0; font-weight: 700; }
