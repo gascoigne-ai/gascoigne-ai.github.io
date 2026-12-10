@@ -54,17 +54,18 @@
         <button role="tab" type="button" id="it-go" aria-controls="ip-go" aria-selected="false">Go</button>
       </div>
       <div class="oneliner" id="ip-brew" role="tabpanel" aria-labelledby="it-brew">
-        <code id="quick-brew" data-lang="sh" data-hl><span class="tk-cmd">brew</span> tap gascoigne-ai/tap <span class="tk-path">https://github.com/gascoigne-ai/tap</span> &amp;&amp; <span class="tk-cmd">brew</span> trust <span class="tk-flag">--formula</span> gascoigne-ai/tap/gascoigne &amp;&amp; <span class="tk-cmd">brew</span> install gascoigne &amp;&amp; <span class="tk-cmd">gascoigne</span> wrap claude</code>
+        <code id="quick-brew" data-lang="sh" data-hl><span class="tk-cmd">brew</span> tap gascoigne-ai/tap <span class="tk-path">https://github.com/gascoigne-ai/tap</span> &amp;&amp; <span class="tk-cmd">brew</span> trust <span class="tk-flag">--formula</span> gascoigne-ai/tap/gascoigne &amp;&amp; <span class="tk-cmd">brew</span> install gascoigne &amp;&amp; <span class="tk-cmd">gascoigne</span> setup <span class="tk-flag">--all</span></code>
         <button class="copy" data-copy="quick-brew" type="button">Copy</button>
       </div>
       <div class="oneliner" id="ip-go" role="tabpanel" aria-labelledby="it-go" hidden>
-        <code id="quick" data-lang="sh" data-hl><span class="tk-cmd">go</span> install github.com/gascoigne-ai/gascoigne-cli/cmd/gascoigne@latest &amp;&amp; <span class="tk-cmd">gascoigne</span> wrap claude</code>
+        <code id="quick" data-lang="sh" data-hl><span class="tk-cmd">go</span> install github.com/gascoigne-ai/gascoigne-cli/cmd/gascoigne@latest &amp;&amp; <span class="tk-cmd">gascoigne</span> setup <span class="tk-flag">--all</span></code>
         <button class="copy" data-copy="quick" type="button">Copy</button>
       </div>
     </div>
-    <p class="fine">One paste installs the prebuilt release (macOS and Linux) and starts Claude Code with gascoigne for this run
-      only: no config files are touched. Brew asks you to trust a formula from a third-party tap, hence the trust step.
-      Swap <code>claude</code> for <code>codex</code>, <code>gemini</code>, <code>opencode</code> or <code>pi</code>.</p>
+    <p class="fine">One paste installs the prebuilt release and opens setup in your browser, where you pick the agents
+      gascoigne hooks into (Claude Code, Codex, Gemini CLI, opencode, pi, Cursor). Brew asks you to trust a formula from a
+      third-party tap, hence the trust step. Prefer a trial first? <code>gascoigne wrap claude</code> runs one session
+      with gascoigne and touches no config.</p>
     <ul class="badges" aria-label="License and privacy">
       <li>Free &amp; open source</li>
       <li><a href="https://github.com/gascoigne-ai/gascoigne-cli/blob/master/LICENSE">Apache-2.0</a></li>
@@ -1336,7 +1337,7 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
       <p class="fine"><time datetime="2026-12-10">10 December 2026</time>, smaller MCP processes, one web optimizer and honest numbers</p>
     </summary>
     <ul>
-      <li><strong>Install in one paste.</strong> The page leads with Homebrew: <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne &amp;&amp; gascoigne wrap claude</code>.</li>
+      <li><strong>Install in one paste.</strong> The page leads with Homebrew: <code>brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap &amp;&amp; brew trust --formula gascoigne-ai/tap/gascoigne &amp;&amp; brew install gascoigne &amp;&amp; gascoigne setup --all</code>.</li>
       <li><strong>Realistic numbers.</strong> The README and this page show the eval (437 cases, 80.9% of tokens, median 62.1%) next to our own sessions: 27.5% of tool output over 21,820 runs.</li>
       <li><strong>The dashboard flags MCP requests</strong> in Recent runs, and <code>mcp</code> and <code>mcp-proxy</code> send results to the background server instead of each loading the optimizers.</li>
       <li><strong><code>html</code>, <code>http</code>, <code>aria</code> and <code>websearch</code> are one optimizer, <code>web</code>.</strong> Your config keeps loading; the first run rewrites it (previous file: <code>config.yaml.bak</code>).</li>
