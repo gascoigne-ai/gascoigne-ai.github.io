@@ -816,3 +816,12 @@ code.cmd { display: block; width: max-content; max-width: 100%; overflow-x: auto
 .feat-list h3 { font: 800 1.25rem var(--font-display); letter-spacing: -0.01em; margin: 0 0 0.3rem; }
 .feat-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .more-link { margin: 1rem 0 0; font-weight: 700; }
+
+/* Same main menu on every page; a second row for the page's own sections */
+.top { flex-wrap: wrap; }
+.top nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.top nav.sub {
+  flex-basis: 100%; justify-content: flex-end; gap: 1.1rem;
+  margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(246, 236, 240, 0.18);
+}
+.top nav.sub a { font-weight: 400; font-size: 0.85rem; opacity: 0.75; }
