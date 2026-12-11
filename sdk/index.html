@@ -332,7 +332,7 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
       <div class="sdk-side">
       <figure class="sdk-strip anim" role="img" aria-label="Animation: the tool result of 12,025 tokens shrinks to the 142 tokens the model reads.">
         <div class="row"><span class="lab">Tool result</span><span class="track"><i class="full"></i></span><span class="val">12,025 tokens</span></div>
-        <div class="row"><span class="lab">Model reads</span><span class="track"><i class="shrink"></i></span><span class="val sw"><span class="b">12,025 tokens</span><span class="a">142 tokens</span></span></div>
+        <div class="row"><span class="lab">Model reads</span><span class="track"><i class="shrink"></i></span><span class="val swap"><span class="b">12,025 tokens</span><span class="a">142 tokens</span></span></div>
         <figcaption>The SDK README's noisy log, one example: 12,025 → 142 tokens, original one <code>raw</code> call away.</figcaption>
       </figure>
       <div class="sdk-meta" data-lang="python">
@@ -434,10 +434,10 @@ Gascoigne gascoigne = Gascoigne.<span class="tk-fn">builder</span>().<span class
   <table>
     <thead><tr><th scope="col">Language</th><th scope="col">Frameworks</th><th scope="col">Run</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Python</th><td>LangChain, LangGraph, Agno, Google ADK, OpenAI Agents, Pydantic AI, smolagents</td><td><code>cd demos/python &amp;&amp; uv run --extra langgraph python langgraph/wrap.py</code></td></tr>
-      <tr><th scope="row">TypeScript</th><td>Vercel AI SDK, LangChain.js, OpenAI Agents JS, Mastra</td><td><code>cd demos/typescript &amp;&amp; pnpm install &amp;&amp; pnpm ai-sdk:wrap</code></td></tr>
+      <tr><th scope="row">Python</th><td>LangChain, LangGraph, Agno, Google ADK, OpenAI Agents, Pydantic AI, smolagents</td><td><code class="cmd">cd demos/python &amp;&amp; uv run --extra langgraph python langgraph/wrap.py</code></td></tr>
+      <tr><th scope="row">TypeScript</th><td>Vercel AI SDK, LangChain.js, OpenAI Agents JS, Mastra</td><td><code class="cmd">cd demos/typescript &amp;&amp; pnpm install &amp;&amp; pnpm ai-sdk:wrap</code></td></tr>
       <tr><th scope="row">Java</th><td>Spring AI, LangChain4j</td><td>see <code>demos/README.md</code></td></tr>
-      <tr><th scope="row">.NET</th><td>Microsoft.Extensions.AI</td><td><code>cd demos/dotnet &amp;&amp; dotnet run --project microsoft-extensions-ai/wrap</code></td></tr>
+      <tr><th scope="row">.NET</th><td>Microsoft.Extensions.AI</td><td><code class="cmd">cd demos/dotnet &amp;&amp; dotnet run --project microsoft-extensions-ai/wrap</code></td></tr>
       <tr><th scope="row">Go</th><td>langchaingo</td><td><code>cd demos/go &amp;&amp; go run ./langchaingo/wrap</code></td></tr>
       <tr><th scope="row">Rust</th><td>none, it optimizes a log</td><td><code>cd demos/rust/plain &amp;&amp; cargo run</code></td></tr>
     </tbody>

@@ -66,10 +66,10 @@
 
   <h3>Quoted env assignments run again</h3>
   <p class="intro">A command like <code>NODE_OPTIONS="--max-old-space-size=4096" npm run build</code> was rewritten to
-    <code>gascoigne exec -- NODE_OPTIONS="--max-old-space-size=4096" npm run build</code>, so exec tried to start a
+    <code class="cmd">gascoigne exec -- NODE_OPTIONS="--max-old-space-size=4096" npm run build</code>, so exec tried to start a
     program called <code>NODE_OPTIONS=--max-old-space-size=4096</code> and failed with "executable not found".
     Quoted values, including ones with spaces, now stay in front of <code>gascoigne exec</code>, as unquoted ones
-    always did. The same goes for <code>DATABASE_URL="postgres://app@localhost/app?sslmode=disable" go test ./...</code>.</p>
+    always did. The same goes for <code class="cmd">DATABASE_URL="postgres://app@localhost/app?sslmode=disable" go test ./...</code>.</p>
 
   <h3>Fixes</h3>
   <ul>

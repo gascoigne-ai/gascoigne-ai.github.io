@@ -64,8 +64,8 @@
   <article class="feat">
     <figure class="ba anim" role="img" aria-label="Animation. Before: the agent reads a shortened goroutine dump, 388 tokens, ending with a raw id. After: it asks gascoigne raw for goroutines 70 to 79 and gets three lines back from the 7,478-token original.">
       <div class="ba-head">
-        <span class="sw"><span class="b">Agent reads the short version</span><span class="a">Agent asks for one detail</span></span>
-        <span class="sw cnt"><span class="b">388 tokens</span><span class="a">3 lines</span></span>
+        <span class="swap"><span class="b">Agent reads the short version</span><span class="a">Agent asks for one detail</span></span>
+        <span class="swap cnt"><span class="b">388 tokens</span><span class="a">3 lines</span></span>
       </div>
       <div class="ba-body" aria-hidden="true">
 <pre class="b" data-lang="godump" data-hl><span class="tk-kw">goroutine 60 [chan receive, 9 minutes]:</span>
@@ -95,8 +95,8 @@
   <article class="feat" id="mcp">
     <figure class="ba anim" role="img" aria-label="Animation. Before: an MCP server lists all 30 tool definitions, about 5,200 tokens. After: 5 tools listed plus search_tools and call_tool, about 1,200 tokens; the other 25 load on request.">
       <div class="ba-head">
-        <span class="sw"><span class="b">Tool list before: 30 definitions</span><span class="a">After: 5 listed + search_tools, call_tool</span></span>
-        <span class="sw cnt"><span class="b">~5,200 tokens</span><span class="a">~1,200 tokens</span></span>
+        <span class="swap"><span class="b">Tool list before: 30 definitions</span><span class="a">After: 5 listed + search_tools, call_tool</span></span>
+        <span class="swap cnt"><span class="b">~5,200 tokens</span><span class="a">~1,200 tokens</span></span>
       </div>
       <div class="ba-body" aria-hidden="true">
         <div class="b chips">
@@ -128,8 +128,8 @@
   <article class="feat" id="browser">
     <figure class="ba anim" role="img" aria-label="Animation. Before: a browser accessibility snapshot with a long run of menu links, 6,569 tokens. After: the head and tail of the run, the heading and the read-more link stay with their refs; the middle links fold into one line. 2,601 tokens.">
       <div class="ba-head">
-        <span class="sw"><span class="b">Accessibility snapshot</span><span class="a">What the agent reads</span></span>
-        <span class="sw cnt"><span class="b">6,569 tokens</span><span class="a">2,601 tokens</span></span>
+        <span class="swap"><span class="b">Accessibility snapshot</span><span class="a">What the agent reads</span></span>
+        <span class="swap cnt"><span class="b">6,569 tokens</span><span class="a">2,601 tokens</span></span>
       </div>
       <div class="ba-body" aria-hidden="true">
 <pre class="b" data-lang="aria" data-hl>- <span class="tk-kw">navigation</span> [<span class="tk-num">ref=e8</span>]:
@@ -163,8 +163,8 @@
   <article class="feat">
     <figure class="ba anim" role="img" aria-label="Animation. Before: the first test run shows a failure in full, seven lines. After: on a re-run in the same session the five lines already seen become one line pointing at the previous run, and only the new failure is shown.">
       <div class="ba-head">
-        <span class="sw"><span class="b">First run</span><span class="a">Re-run after an edit</span></span>
-        <span class="sw cnt"><span class="b">7 lines</span><span class="a">5 lines</span></span>
+        <span class="swap"><span class="b">First run</span><span class="a">Re-run after an edit</span></span>
+        <span class="swap cnt"><span class="b">7 lines</span><span class="a">5 lines</span></span>
       </div>
       <div class="ba-body" aria-hidden="true">
 <pre class="b" data-lang="gotest" data-hl><span class="p">$ go test ./parser/</span>
@@ -194,8 +194,8 @@
   <article class="feat">
     <figure class="ba anim" role="img" aria-label="Animation. Before: an excerpt of Python's json/decoder.py, 3,220 tokens for the file. After: its outline, 579 tokens; a docstring and a function body become markers naming their line ranges, signatures stay byte-exact.">
       <div class="ba-head">
-        <span class="sw"><span class="b">cat json/decoder.py (excerpt)</span><span class="a">Outline</span></span>
-        <span class="sw cnt"><span class="b">3,220 tokens</span><span class="a">579 tokens</span></span>
+        <span class="swap"><span class="b">cat json/decoder.py (excerpt)</span><span class="a">Outline</span></span>
+        <span class="swap cnt"><span class="b">3,220 tokens</span><span class="a">579 tokens</span></span>
       </div>
       <div class="ba-body" aria-hidden="true">
 <pre class="b" data-lang="py" data-hl><span class="tk-kw">class</span> <span class="tk-fn">JSONDecodeError</span>(ValueError):
