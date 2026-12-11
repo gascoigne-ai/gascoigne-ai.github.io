@@ -130,7 +130,7 @@ section.band > * { max-width: calc(1200px - 2 * var(--gutter)); margin-inline: a
   flex: 1; min-width: 0;
   padding: 0.85rem 1rem;
   font-size: 0.85rem; line-height: 1.5;
-  overflow-x: auto; white-space: nowrap;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
 }
 .copy {
   flex: none;
@@ -192,13 +192,13 @@ section.band > * { max-width: calc(1200px - 2 * var(--gutter)); margin-inline: a
 }
 .split p { margin: 0; max-width: 52ch; }
 .snippet {
-  margin: 0; overflow-x: auto;
+  margin: 0; overflow-x: auto; overflow-y: hidden;
   background: var(--term-bg); color: var(--term-fg);
   border-radius: 10px; padding: 1rem 1.1rem; font-size: 0.8rem; line-height: 1.55;
 }
 
 /* Tables */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; overflow-y: hidden; }
 table { border-collapse: collapse; width: 100%; }
 th {
   text-align: left; font: 700 0.9rem var(--font-body); color: var(--muted);
@@ -596,7 +596,7 @@ html:not(.js) .sdk-code:not([data-lang="python"]), html:not(.js) .sdk-meta:not([
 .sdk-code-h { font: 700 0.9rem var(--font-body); color: var(--night-muted); margin: 0; padding: 0.8rem 1.1rem 0; }
 .sdk-code-h span { font: 0.8rem var(--font-mono); font-weight: 400; margin-left: 0.5rem; }
 .sdk-code pre {
-  margin: 0; padding: 1rem 1.1rem; overflow-x: auto; white-space: pre; tab-size: 4;
+  margin: 0; padding: 1rem 1.1rem; overflow-x: auto; overflow-y: hidden; white-space: pre; tab-size: 4;
   font: 0.875rem/1.6 var(--font-mono); min-height: calc(6 * 1.6em + 2rem);
 }
 .sdk-note { margin: 0; padding: 0.65rem 1.1rem; border-top: 1px solid rgba(246, 236, 240, 0.14); font: 0.9rem/1.5 var(--font-body); color: #f3c47e; }
@@ -618,7 +618,7 @@ html:not(.js) .sdk-code:not([data-lang="python"]), html:not(.js) .sdk-meta:not([
 .sdk-install .tag { font: 600 0.8rem var(--font-mono); background: var(--accent-soft); color: var(--accent); padding: 0.1rem 0.45rem; border-radius: 5px; margin-left: 0.3rem; }
 .sdk-install code {
   display: block; background: var(--term-bg); color: var(--term-fg); border-radius: 8px;
-  padding: 0.6rem 0.9rem; font-size: 0.85rem; white-space: nowrap; overflow-x: auto;
+  padding: 0.6rem 0.9rem; font-size: 0.85rem; white-space: nowrap; overflow-x: auto; overflow-y: hidden;
 }
 .sdk-install .how { font-size: 0.9rem; color: var(--muted); }
 .fw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -643,7 +643,7 @@ html:not(.js) .sdk-code:not([data-lang="python"]), html:not(.js) .sdk-meta:not([
 .sdk-side .sdk-strip { margin-top: 0; }
 .sdk-side .sdk-strip .row { grid-template-columns: 6.2rem minmax(0, 1fr) 8.6rem; }
 .sdk-strip .val { white-space: nowrap; }
-.sdk-code pre { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.sdk-code pre { white-space: pre; overflow-x: auto; overflow-y: hidden; overflow-wrap: normal; }
 @media (max-width: 960px) { .sdk-panel { grid-template-columns: minmax(0, 1fr); } }
 
 /* Savings: table beside its notes */
@@ -681,7 +681,7 @@ html:not(.js) .ex .raw-part { order: 3; margin-top: 1rem; padding-top: 0.8rem; b
 
 /* Commands never wrap mid-line: inline code stays whole, long ones scroll in their own block. */
 p code, li code, dd code, td code, figcaption code, h3 code { white-space: nowrap; }
-code.cmd { display: block; width: max-content; max-width: 100%; overflow-x: auto; margin: 0.4rem 0; padding: 0.5rem 0.8rem; }
+code.cmd { display: block; width: max-content; max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: 0.4rem 0; padding: 0.5rem 0.8rem; }
 
 /* Slogan: telemetry first */
 .kicker {
